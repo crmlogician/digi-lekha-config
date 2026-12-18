@@ -1,0 +1,260 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1170 2532">
+<!-- DigiLekha launch splash "kaagaz-v3": Kaagaz se digital tak, as one real object.
+     A red cloth-bound bahi-khata (gold-edged, ₹ emblem) lands on the navy, swings open, its
+     ruled page fills with ink; ₹ notes drop into a stack beside it and give one bounce with gold
+     rays; two gold coins float. Then DigiLekha, the tagline written out, a thin gold progress line.
+     After the sample recordings: one convincing hero object, one movement, calm background.
+     Shown through <img>: CSS animations only, no scripts, no external files, system fonts.
+     Previous design: bundled-splash-kaagaz-v2.svg.
+     Timeline (ms): 0-650 book lands · 650-1100 opens · 1100-1600 ink · 1250-1750 notes ·
+     1800 bounce + rays · 900 coins · 1500 name · 1700-2300 tagline · 150-2450 progress -->
+<defs>
+  <linearGradient id="bg" x1="0" y1="0" x2=".45" y2="1">
+    <stop offset="0" stop-color="#0B1F3A"/><stop offset=".55" stop-color="#13305C"/>
+    <stop offset=".9" stop-color="#132C55"/><stop offset="1" stop-color="#0B1F3A"/>
+  </linearGradient>
+  <radialGradient id="halo" cx="50%" cy="50%" r="50%">
+    <stop offset="0" stop-color="#3B5FA3" stop-opacity=".6"/>
+    <stop offset=".55" stop-color="#1E3A6E" stop-opacity=".22"/>
+    <stop offset="1" stop-color="#0B1F3A" stop-opacity="0"/>
+  </radialGradient>
+  <radialGradient id="goldHalo" cx="50%" cy="50%" r="50%">
+    <stop offset="0" stop-color="#E2C766" stop-opacity=".32"/><stop offset="1" stop-color="#E2C766" stop-opacity="0"/>
+  </radialGradient>
+  <radialGradient id="shadow" cx="50%" cy="50%" r="50%">
+    <stop offset="0" stop-color="#000" stop-opacity=".55"/><stop offset="1" stop-color="#000" stop-opacity="0"/>
+  </radialGradient>
+  <!-- the cloth cover: deep red, lit from the top left -->
+  <linearGradient id="cloth" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0" stop-color="#C8372B"/><stop offset=".5" stop-color="#9E1F17"/><stop offset="1" stop-color="#6E120D"/>
+  </linearGradient>
+  <linearGradient id="clothDark" x1="1" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#A3241B"/><stop offset="1" stop-color="#5E0F0B"/>
+  </linearGradient>
+  <linearGradient id="gloss" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0" stop-color="#fff" stop-opacity=".34"/><stop offset=".35" stop-color="#fff" stop-opacity=".06"/>
+    <stop offset="1" stop-color="#fff" stop-opacity="0"/>
+  </linearGradient>
+  <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0" stop-color="#FFF0B3"/><stop offset=".45" stop-color="#E2C766"/><stop offset="1" stop-color="#A8841C"/>
+  </linearGradient>
+  <linearGradient id="paper" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#FFFDF6"/><stop offset="1" stop-color="#EFE5CF"/>
+  </linearGradient>
+  <linearGradient id="paperLeft" x1="1" y1="0" x2="0" y2="0">
+    <stop offset="0" stop-color="#E4D8BE"/><stop offset=".12" stop-color="#FBF6EA"/><stop offset="1" stop-color="#F1E8D4"/>
+  </linearGradient>
+  <linearGradient id="gutter" x1="0" y1="0" x2="1" y2="0">
+    <stop offset="0" stop-color="#000" stop-opacity="0"/><stop offset=".5" stop-color="#000" stop-opacity=".22"/>
+    <stop offset="1" stop-color="#000" stop-opacity="0"/>
+  </linearGradient>
+  <linearGradient id="note" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0" stop-color="#D9ECCB"/><stop offset=".6" stop-color="#AFD1A3"/><stop offset="1" stop-color="#8DB884"/>
+  </linearGradient>
+  <radialGradient id="coin" cx="35%" cy="30%" r="75%">
+    <stop offset="0" stop-color="#FFF4C2"/><stop offset=".45" stop-color="#E2C766"/><stop offset="1" stop-color="#9C7A14"/>
+  </radialGradient>
+  <linearGradient id="bar" x1="0" y1="0" x2="1" y2="0">
+    <stop offset="0" stop-color="#C9A227"/><stop offset="1" stop-color="#F3DC85"/>
+  </linearGradient>
+  <!-- the tagline is "written": revealed left to right -->
+  <clipPath id="write"><rect class="pen" x="150" y="1700" width="870" height="140"/></clipPath>
+  <symbol id="sparkle" viewBox="-10 -10 20 20"><path d="M0-10 C1-2 2-1 10 0 C2 1 1 2 0 10 C-1 2-2 1-10 0 C-2-1-1-2 0-10Z" fill="#F3DC85"/></symbol>
+</defs>
+
+<style>
+  * { transform-box: fill-box; }
+  .drift  { transform-origin: center; animation: drift 10s ease-in-out infinite alternate; }
+  .halo   { transform-origin: center; animation: fade 900ms both ease-out, breathe 3400ms 900ms ease-in-out infinite alternate; }
+  .orbit  { transform-origin: center; animation: fade 900ms 300ms both, spin 26s linear infinite; }
+  .land   { transform-origin: 50% 100%; animation: land 650ms both cubic-bezier(.22,1,.36,1); }
+  .shadow { transform-origin: center; animation: shadow 650ms both cubic-bezier(.22,1,.36,1); }
+  .shift  { animation: shift 450ms 650ms both cubic-bezier(.45,.05,.35,1); }
+  .cover  { transform-origin: 0% 50%; animation: swing 260ms 650ms both cubic-bezier(.55,0,.9,.4); }
+  .leftSide { transform-origin: 100% 50%; animation: unfold 240ms 905ms both cubic-bezier(.1,.6,.45,1); }
+  .ink    { stroke-dasharray: 260; animation: write 300ms both ease-out; }
+  .i1 { animation-delay: 1100ms; } .i2 { animation-delay: 1190ms; } .i3 { animation-delay: 1280ms; }
+  .i4 { animation-delay: 1370ms; } .i5 { animation-delay: 1460ms; }
+  .amt    { animation: fade 250ms both; }
+  .a1 { animation-delay: 1250ms; } .a2 { animation-delay: 1340ms; } .a3 { animation-delay: 1430ms; }
+  .a4 { animation-delay: 1520ms; } .a5 { animation-delay: 1610ms; }
+  .note   { animation: drop 420ms both cubic-bezier(.3,1.35,.5,1); }
+  .n1 { animation-delay: 1250ms; } .n2 { animation-delay: 1400ms; } .n3 { animation-delay: 1550ms; }
+  .stack  { transform-origin: 50% 100%; animation: bounce 420ms 1800ms both ease-out; }
+  .rays   { transform-origin: center; animation: rays 520ms 1800ms both ease-out; }
+  .coin   { transform-origin: center; animation: pop 500ms both cubic-bezier(.34,1.7,.64,1), bob 2600ms ease-in-out infinite alternate; }
+  .c1 { animation-delay: 900ms, 1400ms; } .c2 { animation-delay: 1050ms, 1550ms; }
+  .spark  { transform-origin: center; animation: twinkle 1900ms ease-in-out infinite; }
+  .s1 { animation-delay: 400ms; } .s2 { animation-delay: 1100ms; } .s3 { animation-delay: 1600ms; } .s4 { animation-delay: 800ms; }
+  .title  { animation: up 480ms 1500ms both cubic-bezier(.22,1,.36,1); }
+  .pen    { transform-origin: 0% 50%; animation: pen 600ms 1700ms both linear; }
+  .track  { animation: fade 300ms 150ms both; }
+  .fill   { transform-origin: 0% 50%; animation: load 2300ms 150ms both cubic-bezier(.45,.05,.35,1); }
+
+  @keyframes drift   { 0% { transform: translate(0,0) scale(1); } 50% { transform: translate(-80px, 60px) scale(1.12); } 100% { transform: translate(60px, -40px) scale(.95); } }
+  @keyframes fade    { from { opacity: 0; } to { opacity: 1; } }
+  @keyframes breathe { from { transform: scale(1); } to { transform: scale(1.07); } }
+  @keyframes spin    { to { transform: rotate(360deg); } }
+  @keyframes land    { 0% { opacity: 0; transform: translateY(-140px) rotate(-7deg) scale(.88); }
+                       70% { opacity: 1; transform: translateY(8px) rotate(1deg) scale(1.01); }
+                       100% { opacity: 1; transform: none; } }
+  @keyframes shadow  { 0% { opacity: 0; transform: scale(.55); } 100% { opacity: 1; transform: none; } }
+  @keyframes shift   { from { transform: translateX(-220px); } to { transform: none; } }
+  @keyframes swing   { from { transform: scaleX(1); } to { transform: scaleX(0); } }
+  @keyframes unfold  { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+  @keyframes write   { from { stroke-dashoffset: 260; } to { stroke-dashoffset: 0; } }
+  @keyframes drop    { 0% { opacity: 0; transform: translateY(-300px) rotate(-6deg); } 60% { opacity: 1; } 100% { opacity: 1; transform: none; } }
+  @keyframes bounce  { 0% { transform: none; } 35% { transform: translateY(-26px) scale(1.04); } 70% { transform: translateY(4px) scale(.99); } 100% { transform: none; } }
+  @keyframes rays    { 0% { opacity: 0; transform: scale(.6); } 40% { opacity: 1; } 100% { opacity: 0; transform: scale(1.25); } }
+  @keyframes pop     { from { opacity: 0; transform: scale(.3) rotate(-40deg); } to { opacity: 1; transform: none; } }
+  @keyframes bob     { from { transform: translateY(0); } to { transform: translateY(-18px); } }
+  @keyframes twinkle { 0%, 100% { opacity: .15; transform: scale(.55); } 50% { opacity: 1; transform: scale(1); } }
+  @keyframes up      { from { opacity: 0; transform: translateY(36px); } to { opacity: 1; transform: none; } }
+  @keyframes pen     { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+  @keyframes load    { 0% { transform: scaleX(0); } 60% { transform: scaleX(.72); } 100% { transform: scaleX(1); } }
+
+  @media (prefers-reduced-motion: reduce) {
+    * { animation: none !important; }
+    .cover, .rays { display: none; }
+  }
+</style>
+
+<!-- background: the app's navy, two slow glows, a halo and one faint orbit behind the book -->
+<rect width="1170" height="2532" fill="url(#bg)"/>
+<circle class="drift" cx="1040" cy="420" r="520" fill="url(#goldHalo)"/>
+<circle class="drift" style="animation-duration:12s;animation-delay:-5s" cx="120" cy="1900" r="560" fill="url(#halo)"/>
+<circle class="halo" cx="585" cy="1030" r="620" fill="url(#halo)"/>
+<g class="orbit">
+  <ellipse cx="585" cy="1030" rx="540" ry="540" fill="none" stroke="#8FB0EE" stroke-opacity=".13" stroke-width="3"/>
+  <ellipse cx="585" cy="1030" rx="540" ry="540" fill="none" stroke="#E2C766" stroke-opacity=".5" stroke-width="5" stroke-dasharray="80 760" stroke-linecap="round"/>
+  <circle cx="1125" cy="1030" r="9" fill="#E2C766"/>
+</g>
+
+<!-- sparkles -->
+<use class="spark s1" href="#sparkle" x="150" y="560" width="46" height="46"/>
+<use class="spark s2" href="#sparkle" x="985" y="540" width="34" height="34"/>
+<use class="spark s3" href="#sparkle" x="1030" y="1390" width="40" height="40"/>
+<use class="spark s4" href="#sparkle" x="120" y="1330" width="28" height="28"/>
+
+<!-- the book's shadow on the "table" -->
+<ellipse class="shadow" cx="585" cy="1345" rx="470" ry="46" fill="url(#shadow)"/>
+
+<!-- the bahi-khata -->
+<g class="land">
+  <g class="shift">
+    <!-- opened: left board and page (folds out from the spine) -->
+    <g class="leftSide">
+      <rect x="140" y="738" width="470" height="584" rx="22" fill="url(#clothDark)"/>
+      <rect x="166" y="758" width="419" height="544" rx="6" fill="url(#paperLeft)"/>
+      <g stroke="#7FA3D6" stroke-opacity=".35" stroke-width="3">
+        <line x1="190" y1="850" x2="560" y2="850"/><line x1="190" y1="902" x2="560" y2="902"/>
+        <line x1="190" y1="954" x2="560" y2="954"/><line x1="190" y1="1006" x2="560" y2="1006"/>
+        <line x1="190" y1="1058" x2="560" y2="1058"/><line x1="190" y1="1110" x2="560" y2="1110"/>
+        <line x1="190" y1="1162" x2="560" y2="1162"/><line x1="190" y1="1214" x2="560" y2="1214"/>
+      </g>
+      <line x1="250" y1="790" x2="250" y2="1280" stroke="#C8372B" stroke-opacity=".55" stroke-width="3"/>
+      <text x="400" y="826" text-anchor="middle" font-family="Noteworthy, 'Bradley Hand', 'Segoe Print', cursive" font-size="40" fill="#1E3A6E" fill-opacity=".8">शुभ लाभ</text>
+      <path d="M270 885 c18-14 26 12 44 0 s26-14 44 0 s26 12 44 0" fill="none" stroke="#1E3A6E" stroke-opacity=".55" stroke-width="5" stroke-linecap="round"/>
+      <path d="M270 937 c18-14 26 12 44 0 s26-14 44 0" fill="none" stroke="#1E3A6E" stroke-opacity=".55" stroke-width="5" stroke-linecap="round"/>
+      <path d="M270 989 c18-14 26 12 44 0 s26-14 44 0 s26 12 44 0 s26-14 44 0" fill="none" stroke="#1E3A6E" stroke-opacity=".55" stroke-width="5" stroke-linecap="round"/>
+      <rect x="560" y="758" width="50" height="544" fill="url(#gutter)"/>
+    </g>
+
+    <!-- right board, page block (its edge shows the pages' thickness) and the page -->
+    <rect x="565" y="738" width="465" height="584" rx="22" fill="url(#clothDark)"/>
+    <rect x="585" y="756" width="425" height="548" rx="6" fill="#E6DAC0"/>
+    <g stroke="#CDBF9F" stroke-width="2"><line x1="1000" y1="766" x2="1000" y2="1294"/><line x1="994" y1="766" x2="994" y2="1294"/><line x1="988" y1="766" x2="988" y2="1294"/></g>
+    <rect x="585" y="756" width="398" height="544" rx="6" fill="url(#paper)"/>
+    <g stroke="#7FA3D6" stroke-opacity=".38" stroke-width="3">
+      <line x1="600" y1="850" x2="970" y2="850"/><line x1="600" y1="902" x2="970" y2="902"/>
+      <line x1="600" y1="954" x2="970" y2="954"/><line x1="600" y1="1006" x2="970" y2="1006"/>
+      <line x1="600" y1="1058" x2="970" y2="1058"/><line x1="600" y1="1110" x2="970" y2="1110"/>
+      <line x1="600" y1="1162" x2="970" y2="1162"/><line x1="600" y1="1214" x2="970" y2="1214"/>
+    </g>
+    <line x1="650" y1="790" x2="650" y2="1280" stroke="#C8372B" stroke-opacity=".6" stroke-width="3"/>
+    <line x1="850" y1="790" x2="850" y2="1280" stroke="#C8372B" stroke-opacity=".35" stroke-width="3"/>
+    <!-- entries written in: a name, then its amount -->
+    <g fill="none" stroke="#1E3A6E" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round">
+      <path class="ink i1" d="M668 886 c12-20 20 14 34 0 s20-18 34 0 s22 14 36 0 s16-12 26 2"/>
+      <path class="ink i2" d="M668 938 c12-20 20 14 34 0 s22-18 36 0 s18 12 28 0"/>
+      <path class="ink i3" d="M668 990 c12-20 20 14 34 0 s20-18 34 0 s22 14 36 0"/>
+      <path class="ink i4" d="M668 1042 c12-20 20 14 34 0 s22-18 36 0 s20 14 34 0 s14-10 22 2"/>
+      <path class="ink i5" d="M668 1094 c12-20 20 14 34 0 s20-18 34 0"/>
+    </g>
+    <g font-family="Noteworthy, 'Bradley Hand', 'Segoe Print', cursive" font-size="36" font-weight="700" text-anchor="end">
+      <text class="amt a1" x="962" y="890" fill="#1B7A4B">₹3,000</text>
+      <text class="amt a2" x="962" y="942" fill="#B3261E">₹1,250</text>
+      <text class="amt a3" x="962" y="994" fill="#1B7A4B">₹800</text>
+      <text class="amt a4" x="962" y="1046" fill="#B3261E">₹4,500</text>
+      <text class="amt a5" x="962" y="1098" fill="#1B7A4B">₹600</text>
+    </g>
+    <path class="ink i5" d="M860 1150 h100" fill="none" stroke="#1E3A6E" stroke-width="4" stroke-linecap="round"/>
+
+    <!-- closed: the front board, hinged at the spine, swings open -->
+    <g class="cover">
+      <rect x="565" y="738" width="465" height="584" rx="22" fill="url(#cloth)"/>
+      <rect x="565" y="738" width="34" height="584" rx="14" fill="#5E0F0B" fill-opacity=".55"/>
+      <rect x="621" y="776" width="375" height="508" rx="14" fill="none" stroke="url(#gold)" stroke-width="7"/>
+      <rect x="637" y="792" width="343" height="476" rx="10" fill="none" stroke="#E2C766" stroke-opacity=".45" stroke-width="2.5"/>
+      <g fill="url(#gold)">
+        <path d="M637 806 l14 -14 l14 14 l-14 14z"/><path d="M952 806 l14 -14 l14 14 l-14 14z"/>
+        <path d="M637 1254 l14 -14 l14 14 l-14 14z"/><path d="M952 1254 l14 -14 l14 14 l-14 14z"/>
+      </g>
+      <circle cx="808" cy="1000" r="96" fill="#7A1410" stroke="url(#gold)" stroke-width="8"/>
+      <circle cx="808" cy="1000" r="80" fill="none" stroke="#E2C766" stroke-opacity=".5" stroke-width="2.5"/>
+      <text x="808" y="1036" text-anchor="middle" font-family="-apple-system, 'SF Pro Display', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="104" font-weight="700" fill="url(#gold)">₹</text>
+      <rect x="565" y="738" width="465" height="584" rx="22" fill="url(#gloss)"/>
+      <path d="M600 750 L760 750 L640 1310 L600 1310Z" fill="#fff" fill-opacity=".06"/>
+    </g>
+  </g>
+</g>
+
+<!-- ₹ notes dropping into a stack, front right of the book -->
+<g class="rays" stroke="#E2C766" stroke-width="9" stroke-linecap="round">
+  <line x1="880" y1="1170" x2="870" y2="1120"/><line x1="950" y1="1180" x2="980" y2="1138"/>
+  <line x1="1010" y1="1225" x2="1058" y2="1205"/><line x1="815" y1="1185" x2="790" y2="1145"/>
+</g>
+<g class="stack">
+  <g class="note n1">
+    <rect x="752" y="1310" width="330" height="150" rx="12" fill="#6E9A66"/>
+    <rect x="752" y="1300" width="330" height="150" rx="12" fill="url(#note)" stroke="#5F8A57" stroke-width="3"/>
+  </g>
+  <g class="note n2">
+    <rect x="736" y="1274" width="330" height="150" rx="12" fill="#6E9A66"/>
+    <rect x="736" y="1264" width="330" height="150" rx="12" fill="url(#note)" stroke="#5F8A57" stroke-width="3"/>
+  </g>
+  <g class="note n3">
+    <rect x="746" y="1238" width="330" height="150" rx="12" fill="#6E9A66"/>
+    <rect x="746" y="1228" width="330" height="150" rx="12" fill="url(#note)" stroke="#5F8A57" stroke-width="3"/>
+    <rect x="762" y="1244" width="298" height="118" rx="8" fill="none" stroke="#5F8A57" stroke-opacity=".6" stroke-width="2"/>
+    <rect x="846" y="1228" width="12" height="150" fill="url(#gold)" opacity=".85"/>
+    <circle cx="981" cy="1303" r="42" fill="#C3DDB6" stroke="#5F8A57" stroke-width="2.5"/>
+    <text x="981" y="1320" text-anchor="middle" font-family="-apple-system, Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="48" font-weight="700" fill="#3F6B3A">₹</text>
+    <text x="780" y="1284" font-family="-apple-system, Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="34" font-weight="800" fill="#3F6B3A">500</text>
+    <rect x="1021" y="1230" width="53" height="146" fill="#fff" fill-opacity=".18"/>
+  </g>
+</g>
+
+<!-- gold coins floating -->
+<g class="coin c1">
+  <circle cx="214" cy="600" r="62" fill="#8A6A10"/>
+  <circle cx="210" cy="594" r="62" fill="url(#coin)"/>
+  <circle cx="210" cy="594" r="46" fill="none" stroke="#9C7A14" stroke-opacity=".6" stroke-width="3"/>
+  <text x="210" y="618" text-anchor="middle" font-family="-apple-system, Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="64" font-weight="700" fill="#8A6A10">₹</text>
+</g>
+<g class="coin c2">
+  <circle cx="1003" cy="586" r="42" fill="#8A6A10"/>
+  <circle cx="1000" cy="582" r="42" fill="url(#coin)"/>
+  <text x="1000" y="598" text-anchor="middle" font-family="-apple-system, Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="44" font-weight="700" fill="#8A6A10">₹</text>
+</g>
+
+<!-- name, tagline written out, progress -->
+<g class="title">
+  <text x="585" y="1640" text-anchor="middle" font-family="-apple-system, 'SF Pro Display', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="128" font-weight="800" letter-spacing="1"><tspan fill="#FFFFFF">Digi</tspan><tspan fill="#E2C766">Lekha</tspan></text>
+</g>
+<g clip-path="url(#write)">
+  <text x="585" y="1790" text-anchor="middle" font-family="Noteworthy, 'Bradley Hand', 'Segoe Print', 'Dancing Script', cursive" font-size="78" font-weight="700" fill="#E2C766">Kaagaz se digital tak</text>
+</g>
+<rect class="track" x="405" y="2060" width="360" height="8" rx="4" fill="#FFFFFF" fill-opacity=".14"/>
+<rect class="fill" x="405" y="2060" width="360" height="8" rx="4" fill="url(#bar)"/>
+</svg>

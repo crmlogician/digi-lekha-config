@@ -3,10 +3,10 @@
   "appIcon": { "active": "default", "schedule": [] },
   "splash": {
     "enabled": true,
-    "id": "default-v3",
-    "image": "https://raw.githubusercontent.com/crmlogician/digi-lekha-config/refs/heads/feature/dev/splash/default.svg",
+    "id": "ledger-v1",
+    "image": "https://raw.githubusercontent.com/crmlogician/digi-lekha-config/refs/heads/feature/splash/splash/ledger.svg",
     "background": "#0B1F3A",
-    "durationMs": 2200
+    "durationMs": 2400
   },
   "nativeSplash": {
     "enabled": false,

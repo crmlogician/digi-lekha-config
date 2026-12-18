@@ -1,0 +1,166 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1170 2532">
+<!-- DigiLekha launch splash "ledger-v1".
+     An open ledger (bahi-khata) writes its entries, rupee coins drop into a stack, the account
+     settles (tick), the brand's pixels fly off the page; then name, tagline and a progress bar.
+     Shown through <img>: CSS animations only, no scripts, no external files, system fonts.
+     Timeline (ms): 0 glow/book · 450-1150 entries · 800-1400 coins · 1500 tick · 900-1300 text · 150-2300 bar -->
+<defs>
+  <radialGradient id="glow" cx="50%" cy="50%" r="50%">
+    <stop offset="0" stop-color="#3B5FA3" stop-opacity=".55"/>
+    <stop offset=".55" stop-color="#1E3A6E" stop-opacity=".25"/>
+    <stop offset="1" stop-color="#0B1F3A" stop-opacity="0"/>
+  </radialGradient>
+  <radialGradient id="goldGlow" cx="50%" cy="50%" r="50%">
+    <stop offset="0" stop-color="#E2C766" stop-opacity=".35"/>
+    <stop offset="1" stop-color="#E2C766" stop-opacity="0"/>
+  </radialGradient>
+  <linearGradient id="page" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#FFFDF7"/>
+    <stop offset="1" stop-color="#F1EADB"/>
+  </linearGradient>
+  <linearGradient id="spine" x1="0" y1="0" x2="1" y2="0">
+    <stop offset="0" stop-color="#0B1F3A" stop-opacity="0"/>
+    <stop offset=".5" stop-color="#0B1F3A" stop-opacity=".28"/>
+    <stop offset="1" stop-color="#0B1F3A" stop-opacity="0"/>
+  </linearGradient>
+  <linearGradient id="coinTop" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0" stop-color="#F3DC85"/>
+    <stop offset="1" stop-color="#C9A227"/>
+  </linearGradient>
+  <linearGradient id="coinSide" x1="0" y1="0" x2="1" y2="0">
+    <stop offset="0" stop-color="#8E7016"/>
+    <stop offset=".45" stop-color="#B18F22"/>
+    <stop offset="1" stop-color="#7A600F"/>
+  </linearGradient>
+  <linearGradient id="bar" x1="0" y1="0" x2="1" y2="0">
+    <stop offset="0" stop-color="#C9A227"/>
+    <stop offset="1" stop-color="#F3DC85"/>
+  </linearGradient>
+  <g id="coin">
+    <path d="M-70 0 V22 A70 26 0 0 0 70 22 V0 Z" fill="url(#coinSide)"/>
+    <ellipse rx="70" ry="26" fill="url(#coinTop)"/>
+    <ellipse rx="52" ry="18" fill="none" stroke="#8E7016" stroke-opacity=".45" stroke-width="4"/>
+    <text y="12" text-anchor="middle" font-family="-apple-system, 'SF Pro Display', Roboto, 'Noto Sans', sans-serif" font-size="34" font-weight="800" fill="#8E7016" transform="scale(1 .55)">₹</text>
+  </g>
+  <path id="star" d="M0 -26 C3 -6 6 -3 26 0 C6 3 3 6 0 26 C-3 6 -6 3 -26 0 C-6 -3 -3 -6 0 -26 Z"/>
+</defs>
+
+<style>
+  * { transform-box: fill-box; }
+  .glow   { transform-origin: center; animation: fade 900ms both ease-out, breathe 3200ms 900ms ease-in-out infinite alternate; }
+  .orbit  { transform-origin: center; animation: fade 900ms 200ms both, spin 24s linear infinite; }
+  .book   { transform-origin: 50% 100%; animation: bookIn 750ms 0ms both cubic-bezier(.34,1.4,.64,1); }
+  .row    { opacity: 0; animation: rowIn 380ms both cubic-bezier(.22,1,.36,1); }
+  .r1 { animation-delay: 450ms; } .r2 { animation-delay: 600ms; } .r3 { animation-delay: 750ms; } .r4 { animation-delay: 900ms; }
+  .ink    { transform-origin: 0% 50%; animation: draw 420ms both cubic-bezier(.22,1,.36,1); }
+  .i1 { animation-delay: 550ms; } .i2 { animation-delay: 680ms; } .i3 { animation-delay: 810ms; } .i4 { animation-delay: 940ms; } .i5 { animation-delay: 1150ms; }
+  .coin   { animation: drop 620ms both cubic-bezier(.3,1.5,.6,1); }
+  .c1 { animation-delay: 800ms; } .c2 { animation-delay: 1000ms; } .c3 { animation-delay: 1200ms; }
+  .shadow { transform-origin: center; animation: grow 700ms 800ms both ease-out; }
+  .tick   { transform-origin: center; animation: pop 520ms 1500ms both cubic-bezier(.34,1.8,.64,1); }
+  .px     { transform-origin: center; animation: fly 600ms both cubic-bezier(.22,1,.36,1), bob 2400ms ease-in-out infinite alternate; }
+  .p1 { animation-delay: 1250ms, 1850ms; } .p2 { animation-delay: 1350ms, 1950ms; }
+  .p3 { animation-delay: 1450ms, 2050ms; } .p4 { animation-delay: 1550ms, 2150ms; }
+  .spark  { transform-origin: center; animation: twinkle 1800ms ease-in-out infinite; }
+  .s1 { animation-delay: 300ms; } .s2 { animation-delay: 900ms; } .s3 { animation-delay: 1400ms; } .s4 { animation-delay: 600ms; } .s5 { animation-delay: 1100ms; }
+  .title  { animation: up 480ms 950ms both cubic-bezier(.22,1,.36,1); }
+  .sub    { animation: up 480ms 1150ms both cubic-bezier(.22,1,.36,1); }
+  .track  { animation: fade 300ms 150ms both; }
+  .fill   { transform-origin: 0% 50%; animation: load 2150ms 150ms both cubic-bezier(.45,.05,.35,1); }
+
+  @keyframes fade    { from { opacity: 0; } to { opacity: 1; } }
+  @keyframes breathe { from { transform: scale(1); } to { transform: scale(1.08); } }
+  @keyframes spin    { to { transform: rotate(360deg); } }
+  @keyframes bookIn  { from { opacity: 0; transform: translateY(80px) scale(.82); } to { opacity: 1; transform: none; } }
+  @keyframes rowIn   { from { opacity: 0; transform: translateX(-24px); } to { opacity: 1; transform: none; } }
+  @keyframes draw    { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+  @keyframes drop    { 0% { opacity: 0; transform: translateY(-520px); } 25% { opacity: 1; } 100% { opacity: 1; transform: none; } }
+  @keyframes grow    { from { opacity: 0; transform: scaleX(.3); } to { opacity: 1; transform: none; } }
+  @keyframes pop     { from { opacity: 0; transform: scale(.3) rotate(-30deg); } to { opacity: 1; transform: none; } }
+  @keyframes fly     { from { opacity: 0; transform: translate(-90px, 90px) scale(.4); } to { opacity: 1; transform: none; } }
+  @keyframes bob     { from { transform: translateY(0); } to { transform: translateY(-14px); } }
+  @keyframes twinkle { 0%, 100% { opacity: .15; transform: scale(.6); } 50% { opacity: 1; transform: scale(1); } }
+  @keyframes up      { from { opacity: 0; transform: translateY(36px); } to { opacity: 1; transform: none; } }
+  @keyframes load    { 0% { transform: scaleX(0); } 60% { transform: scaleX(.72); } 100% { transform: scaleX(1); } }
+
+  @media (prefers-reduced-motion: reduce) {
+    * { animation: none !important; opacity: 1 !important; }
+  }
+</style>
+
+<rect width="1170" height="2532" fill="#0B1F3A"/>
+
+<!-- glow + orbit -->
+<circle class="glow" cx="585" cy="1060" r="560" fill="url(#glow)"/>
+<circle class="glow" cx="760" cy="1240" r="260" fill="url(#goldGlow)"/>
+<g class="orbit">
+  <ellipse cx="585" cy="1060" rx="470" ry="470" fill="none" stroke="#8FB0EE" stroke-opacity=".16" stroke-width="3"/>
+  <ellipse cx="585" cy="1060" rx="470" ry="470" fill="none" stroke="#E2C766" stroke-opacity=".55" stroke-width="5" stroke-dasharray="60 680" stroke-linecap="round"/>
+  <circle cx="1055" cy="1060" r="10" fill="#E2C766"/>
+  <circle cx="115" cy="1060" r="7" fill="#8FB0EE" opacity=".7"/>
+</g>
+
+<!-- sparkles -->
+<g transform="translate(250 700) scale(1.1)"><use href="#star" class="spark s1" fill="#FAF7F0"/></g>
+<g transform="translate(930 660) scale(1)"><use href="#star" class="spark s2" fill="#E2C766"/></g>
+<g transform="translate(190 1330) scale(0.7)"><use href="#star" class="spark s3" fill="#E2C766"/></g>
+<g transform="translate(1000 1420) scale(0.8)"><use href="#star" class="spark s4" fill="#FAF7F0"/></g>
+<g transform="translate(420 610) scale(0.6)"><use href="#star" class="spark s5" fill="#8FB0EE"/></g>
+
+<!-- ledger -->
+<g class="book">
+  <!-- cover -->
+  <path d="M215 850 Q400 812 585 842 Q770 812 955 850 L955 1268 Q770 1238 585 1278 Q400 1238 215 1268 Z" fill="#1E3A6E"/>
+  <path d="M215 850 Q400 812 585 842 Q770 812 955 850 L955 1268 Q770 1238 585 1278 Q400 1238 215 1268 Z" fill="none" stroke="#C9A227" stroke-width="6"/>
+  <!-- page stack edges -->
+  <path d="M240 858 Q412 828 585 856 Q758 828 930 858 L930 1250 Q758 1224 585 1262 Q412 1224 240 1250 Z" fill="#D9CFB8"/>
+  <path d="M245 852 Q414 820 585 850 Q756 820 925 852 L925 1240 Q756 1212 585 1252 Q414 1212 245 1240 Z" fill="#E6DCC4"/>
+  <!-- pages -->
+  <path d="M585 846 Q418 810 252 842 L252 1228 Q418 1198 585 1240 Z" fill="url(#page)"/>
+  <path d="M585 846 Q752 810 918 842 L918 1228 Q752 1198 585 1240 Z" fill="url(#page)"/>
+  <rect x="545" y="840" width="80" height="400" fill="url(#spine)"/>
+  <!-- left page: margin rule + entries (lent = teal, borrowed = coral) -->
+  <line x1="330" y1="860" x2="330" y2="1205" stroke="#E0685A" stroke-opacity=".35" stroke-width="3"/>
+  <g stroke="#1E3A6E" stroke-opacity=".1" stroke-width="2">
+    <line x1="270" y1="960" x2="565" y2="968"/><line x1="270" y1="1030" x2="565" y2="1038"/>
+    <line x1="270" y1="1100" x2="565" y2="1108"/><line x1="270" y1="1170" x2="565" y2="1178"/>
+  </g>
+  <rect x="285" y="880" width="150" height="20" rx="10" fill="#C9A227" class="row r1"/>
+  <g class="row r1"><circle cx="300" cy="940" r="15" fill="#1FA59B"/><rect x="348" y="932" width="110" height="14" rx="7" fill="#1E3A6E" opacity=".75"/><rect x="480" y="930" width="66" height="18" rx="9" fill="#1FA59B"/></g>
+  <g class="row r2"><circle cx="300" cy="1010" r="15" fill="#E0685A"/><rect x="348" y="1002" width="88" height="14" rx="7" fill="#1E3A6E" opacity=".75"/><rect x="494" y="1000" width="52" height="18" rx="9" fill="#E0685A"/></g>
+  <g class="row r3"><circle cx="300" cy="1080" r="15" fill="#3B5FA3"/><rect x="348" y="1072" width="120" height="14" rx="7" fill="#1E3A6E" opacity=".75"/><rect x="486" y="1070" width="60" height="18" rx="9" fill="#1FA59B"/></g>
+  <g class="row r4"><circle cx="300" cy="1150" r="15" fill="#C9A227"/><rect x="348" y="1142" width="96" height="14" rx="7" fill="#1E3A6E" opacity=".75"/><rect x="474" y="1140" width="72" height="18" rx="9" fill="#E0685A"/></g>
+  <!-- right page: lines written in, then the total -->
+  <rect x="625" y="880" width="120" height="20" rx="10" fill="#1E3A6E" class="ink i1"/>
+  <rect x="625" y="935" width="250" height="14" rx="7" fill="#1E3A6E" opacity=".45" class="ink i2"/>
+  <rect x="625" y="985" width="200" height="14" rx="7" fill="#1E3A6E" opacity=".45" class="ink i3"/>
+  <rect x="625" y="1035" width="230" height="14" rx="7" fill="#1E3A6E" opacity=".45" class="ink i4"/>
+  <line x1="625" y1="1085" x2="880" y2="1085" stroke="#1E3A6E" stroke-opacity=".25" stroke-width="3" stroke-dasharray="10 8" class="ink i4"/>
+  <rect x="625" y="1110" width="170" height="30" rx="15" fill="#C9A227" class="ink i5"/>
+  <!-- settled tick -->
+  <g class="tick">
+    <circle cx="878" cy="872" r="46" fill="#1FA59B" stroke="#0B1F3A" stroke-width="8"/>
+    <path d="M856 873 L872 889 L902 857" fill="none" stroke="#FFFFFF" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+</g>
+
+<!-- pixels leaving the page (logo motif) -->
+<rect class="px p1" x="950" y="800" width="34" height="34" fill="#C9A227"/>
+<rect class="px p2" x="1005" y="740" width="26" height="26" fill="#C9A227" opacity=".8"/>
+<rect class="px p3" x="955" y="705" width="20" height="20" fill="#C9A227" opacity=".6"/>
+<rect class="px p4" x="1040" y="672" width="14" height="14" fill="#C9A227" opacity=".45"/>
+
+<!-- coin stack, bottom right of the book -->
+<ellipse class="shadow" cx="862" cy="1348" rx="92" ry="20" fill="#000" opacity=".22"/>
+<use href="#coin" class="coin c1" x="860" y="1318"/>
+<use href="#coin" class="coin c2" x="866" y="1282"/>
+<use href="#coin" class="coin c3" x="856" y="1246"/>
+
+<!-- name + tagline -->
+<text class="title" x="585" y="1610" text-anchor="middle" font-family="-apple-system, 'SF Pro Display', Roboto, 'Noto Sans', 'Helvetica Neue', Arial, sans-serif" font-size="150" font-weight="700" letter-spacing="-2" fill="#FAF7F0">DigiLekha</text>
+<text class="sub" x="585" y="1700" text-anchor="middle" font-family="-apple-system, 'SF Pro Text', Roboto, 'Noto Sans', 'Helvetica Neue', Arial, sans-serif" font-size="56" font-style="italic" fill="#9FB3D1">Kaagaz se digital tak</text>
+
+<!-- progress bar -->
+<rect class="track" x="435" y="2180" width="300" height="10" rx="5" fill="#FAF7F0" fill-opacity=".14"/>
+<rect class="fill" x="435" y="2180" width="300" height="10" rx="5" fill="url(#bar)"/>
+</svg>

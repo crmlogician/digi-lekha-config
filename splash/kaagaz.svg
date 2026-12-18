@@ -1,11 +1,13 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1170 2532">
-<!-- DigiLekha launch splash "kaagaz-v6": Kaagaz se digital tak, told by the objects.
+<!-- DigiLekha launch splash "kaagaz-v7": Kaagaz se digital tak, told by the objects.
      Kaagaz: an open red bahi-khata, its page filling with entries and amounts, ₹ notes and coins beside it.
      se digital tak: the money goes into the book, the book closes and stretches into a screen-sized slab;
      a gold scan line sweeps down it, the app's light screen above the line, the red cover below;
-     then the navy phone body closes around the screen and a settled tick pops (as in kaagaz-v2). Then DigiLekha, a gold progress line.
+     then the navy phone body closes around the screen and a settled tick pops (as in kaagaz-v2).
+     Behind it, as in kaagaz-v2: the sign-up screens' drifting gold / blue / teal glows, rising paper
+     slips and gold pixels, the orbit ring and sparkles. Then DigiLekha, a gold progress line.
      Shown through <img>: CSS animations only, no scripts, no external files, system fonts.
-     Previous designs: bundled-splash-kaagaz-v5.svg (dark screen, slim frame), bundled-splash-kaagaz-v4.svg (book → whole phone), bundled-splash-kaagaz-v3.svg (book), bundled-splash-kaagaz-v2.svg (paper → phone).
+     Previous designs: bundled-splash-kaagaz-v6.svg (plain background), bundled-splash-kaagaz-v5.svg (dark screen, slim frame), bundled-splash-kaagaz-v4.svg (book → whole phone), bundled-splash-kaagaz-v3.svg (book), bundled-splash-kaagaz-v2.svg (paper → phone).
      Timeline (ms): 0-550 open book lands · 300-850 ink and amounts · 450-850 notes · 350 "Kaagaz" ·
      1100-1400 money into the book · 1100-1450 book closes · 1450-1730 book → slab · 1450 pixels ·
      1750-2250 scan: cover → app · 2150-2550 phone body · 2400 tick · 1700-2320 "se digital tak" ·
@@ -22,6 +24,14 @@
   <radialGradient id="goldHalo" cx="50%" cy="50%" r="50%">
     <stop offset="0" stop-color="#E2C766" stop-opacity=".34"/><stop offset="1" stop-color="#E2C766" stop-opacity="0"/>
   </radialGradient>
+  <radialGradient id="glow" cx="50%" cy="50%" r="50%">
+    <stop offset="0" stop-color="#3B5FA3" stop-opacity=".55"/><stop offset=".55" stop-color="#1E3A6E" stop-opacity=".22"/>
+    <stop offset="1" stop-color="#0B1F3A" stop-opacity="0"/>
+  </radialGradient>
+  <radialGradient id="gGold" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#C9A227" stop-opacity=".42"/><stop offset="1" stop-color="#C9A227" stop-opacity="0"/></radialGradient>
+  <radialGradient id="gBlue" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#3B6FD6" stop-opacity=".45"/><stop offset="1" stop-color="#3B6FD6" stop-opacity="0"/></radialGradient>
+  <radialGradient id="gTeal" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#1FA59B" stop-opacity=".26"/><stop offset="1" stop-color="#1FA59B" stop-opacity="0"/></radialGradient>
+  <radialGradient id="goldGlow" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#E2C766" stop-opacity=".3"/><stop offset="1" stop-color="#E2C766" stop-opacity="0"/></radialGradient>
   <radialGradient id="shadow" cx="50%" cy="50%" r="50%">
     <stop offset="0" stop-color="#000" stop-opacity=".55"/><stop offset="1" stop-color="#000" stop-opacity="0"/>
   </radialGradient>
@@ -80,6 +90,9 @@
 <style>
   * { transform-box: fill-box; }
   .drift  { transform-origin: center; animation: drift 10s ease-in-out infinite alternate; }
+  .d2 { animation-duration: 11s; animation-delay: -4s; } .d3 { animation-duration: 13s; animation-delay: -7s; }
+  .float  { animation: rise linear infinite; }
+  .glow   { transform-origin: center; animation: fade 900ms both ease-out, breathe 3200ms 900ms ease-in-out infinite alternate; }
   .halo   { transform-origin: center; animation: fade 900ms both ease-out, breathe 3400ms 900ms ease-in-out infinite alternate; }
   .orbit  { transform-origin: center; animation: fade 900ms 300ms both, spin 26s linear infinite; }
   .spark  { transform-origin: center; animation: twinkle 1900ms ease-in-out infinite; }
@@ -132,6 +145,7 @@
   .fill   { transform-origin: 0% 50%; animation: load 2750ms 150ms both cubic-bezier(.45,.05,.35,1); }
 
   @keyframes drift   { 0% { transform: translate(0,0) scale(1); } 50% { transform: translate(-80px, 60px) scale(1.12); } 100% { transform: translate(60px, -40px) scale(.95); } }
+  @keyframes rise    { 0% { transform: translateY(0) rotate(0deg); opacity: 0; } 8% { opacity: .9; } 85% { opacity: .6; } 100% { transform: translateY(-2850px) rotate(220deg); opacity: 0; } }
   @keyframes fade    { from { opacity: 0; } to { opacity: 1; } }
   @keyframes breathe { from { transform: scale(1); } to { transform: scale(1.07); } }
   @keyframes spin    { to { transform: rotate(360deg); } }
@@ -163,24 +177,43 @@
 
   @media (prefers-reduced-motion: reduce) {
     * { animation: none !important; }
-    .bookOut, .shadow, .intoBook, .intoBook2, .intoBook3, .scan, .slab { display: none; }
+    .bookOut, .shadow, .intoBook, .intoBook2, .intoBook3, .scan, .slab, .float { display: none; }
   }
 </style>
 
-<!-- background: the app's navy, slow glows, a halo and one faint orbit -->
+<!-- background, as in kaagaz-v2 and behind the sign-up screens -->
 <rect width="1170" height="2532" fill="url(#bg)"/>
-<circle class="drift" cx="1040" cy="420" r="520" fill="url(#goldHalo)"/>
-<circle class="drift" style="animation-duration:12s;animation-delay:-5s" cx="120" cy="1900" r="560" fill="url(#halo)"/>
-<circle class="halo" cx="585" cy="1030" r="620" fill="url(#halo)"/>
+<!-- drifting glows, as behind the sign-up screens -->
+<circle class="drift" cx="1060" cy="380" r="560" fill="url(#gGold)"/>
+<circle class="drift d2" cx="100" cy="1950" r="560" fill="url(#gBlue)"/>
+<circle class="drift d3" cx="620" cy="1500" r="420" fill="url(#gTeal)"/>
+<!-- paper slips and gold pixels rising -->
+<polygon class="float" style="animation-delay:-2s;animation-duration:7s" points="70,2600 126,2600 148,2622 148,2701 70,2701" fill="#FAF7F0" fill-opacity=".16" stroke="#FAF7F0" stroke-opacity=".28" stroke-width="3" stroke-linejoin="round"/>
+<rect class="float" style="animation-delay:-5s;animation-duration:6s" x="210" y="2600" width="30" height="30" rx="3" fill="#C9A227"/>
+<polygon class="float" style="animation-delay:-1s;animation-duration:8s" points="330,2600 369,2600 384,2615 384,2670 330,2670" fill="#FAF7F0" fill-opacity=".16" stroke="#FAF7F0" stroke-opacity=".28" stroke-width="3" stroke-linejoin="round"/>
+<rect class="float" style="animation-delay:-6.5s;animation-duration:7s" x="480" y="2600" width="24" height="24" rx="3" fill="#C9A227"/>
+<polygon class="float" style="animation-delay:-4s;animation-duration:7.5s" points="640,2600 688,2600 706,2619 706,2686 640,2686" fill="#FAF7F0" fill-opacity=".16" stroke="#FAF7F0" stroke-opacity=".28" stroke-width="3" stroke-linejoin="round"/>
+<rect class="float" style="animation-delay:-2.5s;animation-duration:6s" x="770" y="2600" width="36" height="36" rx="3" fill="#C9A227"/>
+<polygon class="float" style="animation-delay:-5.5s;animation-duration:8.5s" points="900,2600 965,2600 990,2626 990,2717 900,2717" fill="#FAF7F0" fill-opacity=".16" stroke="#FAF7F0" stroke-opacity=".28" stroke-width="3" stroke-linejoin="round"/>
+<rect class="float" style="animation-delay:-1.5s;animation-duration:5.5s" x="1010" y="2600" width="27" height="27" rx="3" fill="#C9A227"/>
+<polygon class="float" style="animation-delay:-3.5s;animation-duration:7s" points="1100,2600 1135,2600 1148,2614 1148,2662 1100,2662" fill="#FAF7F0" fill-opacity=".16" stroke="#FAF7F0" stroke-opacity=".28" stroke-width="3" stroke-linejoin="round"/>
+<rect class="float" style="animation-delay:-0.5s;animation-duration:6s" x="400" y="2600" width="21" height="21" rx="3" fill="#C9A227"/>
+<polygon class="float" style="animation-delay:-6s;animation-duration:7.5s" points="150,2600 179,2600 190,2611 190,2652 150,2652" fill="#FAF7F0" fill-opacity=".16" stroke="#FAF7F0" stroke-opacity=".28" stroke-width="3" stroke-linejoin="round"/>
+<polygon class="float" style="animation-delay:-7s;animation-duration:9s" points="1060,2600 1105,2600 1122,2618 1122,2681 1060,2681" fill="#FAF7F0" fill-opacity=".16" stroke="#FAF7F0" stroke-opacity=".28" stroke-width="3" stroke-linejoin="round"/>
+<circle class="glow" cx="585" cy="1040" r="580" fill="url(#glow)"/>
+<circle cx="760" cy="1260" r="300" fill="url(#goldGlow)" class="glow"/>
 <g class="orbit">
-  <ellipse cx="585" cy="1030" rx="540" ry="540" fill="none" stroke="#8FB0EE" stroke-opacity=".13" stroke-width="3"/>
-  <ellipse cx="585" cy="1030" rx="540" ry="540" fill="none" stroke="#E2C766" stroke-opacity=".5" stroke-width="5" stroke-dasharray="80 760" stroke-linecap="round"/>
-  <circle cx="1125" cy="1030" r="9" fill="#E2C766"/>
+  <circle cx="585" cy="1040" r="500" fill="none" stroke="#8FB0EE" stroke-opacity=".16" stroke-width="3"/>
+  <circle cx="585" cy="1040" r="500" fill="none" stroke="#E2C766" stroke-opacity=".55" stroke-width="5" stroke-dasharray="70 720" stroke-linecap="round"/>
+  <circle cx="1085" cy="1040" r="10" fill="#E2C766"/>
+  <circle cx="85" cy="1040" r="7" fill="#8FB0EE" opacity=".7"/>
 </g>
-<use class="spark s1" href="#sparkle" x="150" y="560" width="46" height="46"/>
-<use class="spark s2" href="#sparkle" x="985" y="500" width="34" height="34"/>
-<use class="spark s3" href="#sparkle" x="1030" y="1440" width="40" height="40"/>
-<use class="spark s4" href="#sparkle" x="120" y="1380" width="28" height="28"/>
+
+<!-- sparkles -->
+<g transform="translate(225 720) scale(1)"><path class="spark s1" fill="#FAF7F0" d="M0 -26 C3 -6 6 -3 26 0 C6 3 3 6 0 26 C-3 6 -6 3 -26 0 C-6 -3 -3 -6 0 -26 Z"/></g>
+<g transform="translate(965 1260) scale(.8)"><path class="spark s2" fill="#E2C766" d="M0 -26 C3 -6 6 -3 26 0 C6 3 3 6 0 26 C-3 6 -6 3 -26 0 C-6 -3 -3 -6 0 -26 Z"/></g>
+<g transform="translate(200 1330) scale(.65)"><path class="spark s3" fill="#8FB0EE" d="M0 -26 C3 -6 6 -3 26 0 C6 3 3 6 0 26 C-3 6 -6 3 -26 0 C-6 -3 -3 -6 0 -26 Z"/></g>
+<g transform="translate(420 590) scale(.55)"><path class="spark s4" fill="#E2C766" d="M0 -26 C3 -6 6 -3 26 0 C6 3 3 6 0 26 C-3 6 -6 3 -26 0 C-6 -3 -3 -6 0 -26 Z"/></g>
 
 <!-- ============ Kaagaz: the open bahi-khata ============ -->
 <ellipse class="shadow" cx="585" cy="1345" rx="470" ry="46" fill="url(#shadow)"/>

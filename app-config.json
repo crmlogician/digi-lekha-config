@@ -3,7 +3,7 @@
   "appIcon": { "active": "default", "schedule": [] },
   "splash": {
     "enabled": true,
-    "id": "kaagaz-v4",
+    "id": "kaagaz-v5",
     "image": "https://raw.githubusercontent.com/crmlogician/digi-lekha-config/refs/heads/feature/splash/splash/kaagaz.svg",
     "background": "#0B1F3A",
     "durationMs": 3200

@@ -1,13 +1,15 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1170 2532">
-<!-- DigiLekha launch splash "kaagaz-v4": Kaagaz se digital tak, told by the objects.
+<!-- DigiLekha launch splash "kaagaz-v5": Kaagaz se digital tak, told by the objects.
      Kaagaz: an open red bahi-khata, its page filling with entries and amounts, ₹ notes and coins beside it.
-     se digital tak: the money goes into the book, the book closes, and turns into a phone; a gold scan
-     line lights its screen, which shows the same entries in the app. Then DigiLekha, a gold progress line.
+     se digital tak: the money goes into the book, the book closes and stretches into a screen-sized slab;
+     a gold scan line sweeps down it, the app above the line, the red cover below (as in kaagaz-v2);
+     then the phone's frame closes around the screen. Then DigiLekha, a gold progress line.
      Shown through <img>: CSS animations only, no scripts, no external files, system fonts.
-     Previous designs: bundled-splash-kaagaz-v3.svg (book), bundled-splash-kaagaz-v2.svg (paper → phone).
+     Previous designs: bundled-splash-kaagaz-v4.svg (book → whole phone), bundled-splash-kaagaz-v3.svg (book), bundled-splash-kaagaz-v2.svg (paper → phone).
      Timeline (ms): 0-550 open book lands · 300-850 ink and amounts · 450-850 notes · 350 "Kaagaz" ·
-     1100-1400 money into the book · 1100-1450 book closes · 1500-1800 book → phone · 1450 pixels ·
-     1800-2250 screen lit · 1700-2320 "se digital tak" · 2250 DigiLekha · 150-2900 progress -->
+     1100-1400 money into the book · 1100-1450 book closes · 1450-1730 book → slab · 1450 pixels ·
+     1750-2250 scan: cover → app · 2150-2550 phone frame closes · 1700-2320 "se digital tak" ·
+     2350 DigiLekha · 150-2900 progress -->
 <defs>
   <linearGradient id="bg" x1="0" y1="0" x2=".45" y2="1">
     <stop offset="0" stop-color="#0B1F3A"/><stop offset=".55" stop-color="#13305C"/>
@@ -69,7 +71,9 @@
     <stop offset="0" stop-color="#C9A227"/><stop offset="1" stop-color="#F3DC85"/>
   </linearGradient>
   <!-- the screen lights from the top as the scan line passes -->
+  <!-- the scan: the app shows above the line, the book's cover below it -->
   <clipPath id="lit"><rect class="litRect" x="413" y="658" width="344" height="744"/></clipPath>
+  <clipPath id="hide"><rect class="hideRect" x="413" y="658" width="344" height="744"/></clipPath>
   <symbol id="sparkle" viewBox="-10 -10 20 20"><path d="M0-10 C1-2 2-1 10 0 C2 1 1 2 0 10 C-1 2-2 1-10 0 C-2-1-1-2 0-10Z" fill="#F3DC85"/></symbol>
 </defs>
 
@@ -82,8 +86,8 @@
   .s1 { animation-delay: 400ms; } .s2 { animation-delay: 1100ms; } .s3 { animation-delay: 1600ms; } .s4 { animation-delay: 800ms; }
 
   /* Kaagaz: the open book */
-  .bookOut { transform-origin: center; animation: bookOut 300ms 1500ms both cubic-bezier(.55,0,.9,.4); }
-  .shadow  { transform-origin: center; animation: shadow 550ms both cubic-bezier(.22,1,.36,1), shadowOut 300ms 1500ms forwards ease-in; }
+  .bookOut { transform-origin: center; animation: bookOut 280ms 1450ms both cubic-bezier(.45,.05,.35,1); }
+  .shadow  { transform-origin: center; animation: shadow 550ms both cubic-bezier(.22,1,.36,1), shadowOut 280ms 1450ms forwards ease-in; }
   .land    { transform-origin: 50% 100%; animation: land 550ms both cubic-bezier(.22,1,.36,1); }
   .shift   { animation: shift 350ms 1100ms both cubic-bezier(.45,.05,.35,1); }
   .leftSide { transform-origin: 100% 50%; animation: fold 190ms 1100ms both cubic-bezier(.55,0,.9,.4); }
@@ -103,22 +107,25 @@
   .intoBook2 { transform-origin: center; animation: intoBook2 320ms 1100ms both cubic-bezier(.55,0,.9,.4); }
   .intoBook3 { transform-origin: center; animation: intoBook3 320ms 1140ms both cubic-bezier(.55,0,.9,.4); }
 
-  /* se digital tak: the phone */
-  .phone   { transform-origin: center; animation: phoneIn 380ms 1500ms both cubic-bezier(.22,1,.36,1); }
-  .litRect { transform-origin: 50% 0%; animation: open 450ms 1800ms both cubic-bezier(.45,.05,.35,1); }
-  .scan    { animation: sweep 450ms 1800ms both cubic-bezier(.45,.05,.35,1); }
+  /* se digital tak: the closed book stretches into a slab, is scanned into the app, the phone closes around it */
+  .slab    { transform-origin: center; animation: slab 280ms 1450ms both cubic-bezier(.45,.05,.35,1); }
+  .litRect { transform-origin: 50% 0%; animation: open 500ms 1750ms both cubic-bezier(.45,.05,.35,1); }
+  .hideRect { transform-origin: 50% 100%; animation: shut 500ms 1750ms both cubic-bezier(.45,.05,.35,1); }
+  .scan    { animation: sweep 500ms 1750ms both cubic-bezier(.45,.05,.35,1); }
+  .phone   { transform-origin: center; animation: frame 400ms 2150ms both cubic-bezier(.22,1,.36,1); }
   .px      { transform-origin: center; animation: fly 450ms both cubic-bezier(.22,1,.36,1), bob 2400ms ease-in-out infinite alternate; }
   .p1 { animation-delay: 1450ms, 1900ms; } .p2 { animation-delay: 1510ms, 1960ms; } .p3 { animation-delay: 1570ms, 2020ms; }
   .p4 { animation-delay: 1630ms, 2080ms; } .p5 { animation-delay: 1690ms, 2140ms; }
   .rowIn   { animation: rowIn 260ms both ease-out; }
   .r1 { animation-delay: 1900ms; } .r2 { animation-delay: 1960ms; } .r3 { animation-delay: 2020ms; }
   .r4 { animation-delay: 2080ms; } .r5 { animation-delay: 2140ms; }
+  .glass   { animation: fade 300ms 2350ms both; }
 
   /* the tagline comes in word by word: "Kaagaz" with the book, "se digital tak" with the phone */
   .w      { animation: word 300ms both cubic-bezier(.2,.8,.2,1); }
   .w1 { animation-delay: 350ms; } .w2 { animation-delay: 1700ms; } .w3 { animation-delay: 1860ms; } .w4 { animation-delay: 2020ms; }
   @keyframes word { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
-  .title  { animation: up 480ms 2250ms both cubic-bezier(.22,1,.36,1); }
+  .title  { animation: up 480ms 2350ms both cubic-bezier(.22,1,.36,1); }
   .track  { animation: fade 300ms 150ms both; }
   .fill   { transform-origin: 0% 50%; animation: load 2750ms 150ms both cubic-bezier(.45,.05,.35,1); }
 
@@ -133,7 +140,10 @@
   @keyframes shift   { from { transform: none; } to { transform: translateX(-220px); } }
   @keyframes fold    { from { transform: scaleX(1); } to { transform: scaleX(0); } }
   @keyframes unfold  { from { transform: scaleX(0); } to { transform: scaleX(1); } }
-  @keyframes bookOut { from { opacity: 1; transform: none; } to { opacity: 0; transform: scale(.62, .9); } }
+  @keyframes bookOut { from { opacity: 1; transform: none; } to { opacity: 0; transform: scale(.74, 1.27); } }
+  @keyframes slab    { from { opacity: 0; transform: scale(1.35, .79); } to { opacity: 1; transform: none; } }
+  @keyframes shut    { from { transform: scaleY(1); } to { transform: scaleY(0); } }
+  @keyframes frame   { from { opacity: 0; transform: scale(1.1); } to { opacity: 1; transform: none; } }
   @keyframes write   { from { stroke-dashoffset: 260; } to { stroke-dashoffset: 0; } }
   @keyframes drop    { 0% { opacity: 0; transform: translateY(-280px); } 60% { opacity: 1; } 100% { opacity: 1; transform: none; } }
   @keyframes pop     { from { opacity: 0; transform: scale(.3) rotate(-40deg); } to { opacity: 1; transform: none; } }
@@ -141,7 +151,6 @@
   @keyframes intoBook  { to { opacity: 0; transform: translate(-400px, 440px) scale(.2); } }
   @keyframes intoBook2 { to { opacity: 0; transform: translate(-320px, -410px) scale(.2); } }
   @keyframes intoBook3 { to { opacity: 0; transform: translate(370px, 430px) scale(.2); } }
-  @keyframes phoneIn { from { opacity: 0; transform: scale(1.18, .78); } to { opacity: 1; transform: none; } }
   @keyframes open    { from { transform: scaleY(0); } to { transform: scaleY(1); } }
   @keyframes sweep   { 0% { opacity: 0; transform: translateY(0); } 10% { opacity: 1; } 90% { opacity: 1; } 100% { opacity: 0; transform: translateY(730px); } }
   @keyframes fly     { from { opacity: 0; transform: translate(-110px, 90px) scale(.3); } to { opacity: 1; transform: none; } }
@@ -152,7 +161,7 @@
 
   @media (prefers-reduced-motion: reduce) {
     * { animation: none !important; }
-    .bookOut, .shadow, .intoBook, .intoBook2, .intoBook3, .scan { display: none; }
+    .bookOut, .shadow, .intoBook, .intoBook2, .intoBook3, .scan, .slab { display: none; }
   }
 </style>
 
@@ -288,12 +297,24 @@
   </g>
 </g>
 
-<!-- ============ se digital tak: the phone ============ -->
-<g class="phone">
-  <ellipse cx="585" cy="1440" rx="240" ry="26" fill="url(#shadow)"/>
-  <rect x="395" y="640" width="380" height="780" rx="66" fill="url(#frame)"/>
-  <rect x="401" y="646" width="368" height="768" rx="61" fill="#0A1222"/>
-  <rect x="413" y="658" width="344" height="744" rx="50" fill="#081426"/>
+<!-- ============ se digital tak: book → slab → scanned into the app → phone ============ -->
+<!-- the closed book, stretched to the screen; the scan wipes it away from the top -->
+<g class="slab">
+  <g clip-path="url(#hide)">
+    <rect x="413" y="658" width="344" height="744" rx="50" fill="url(#cloth)"/>
+    <rect x="413" y="658" width="28" height="744" rx="14" fill="#5E0F0B" fill-opacity=".55"/>
+    <rect x="455" y="700" width="270" height="660" rx="16" fill="none" stroke="url(#gold)" stroke-width="7"/>
+    <rect x="469" y="714" width="242" height="632" rx="12" fill="none" stroke="#E2C766" stroke-opacity=".45" stroke-width="2.5"/>
+    <g fill="url(#gold)">
+      <path d="M469 728 l14 -14 l14 14 l-14 14z"/><path d="M683 728 l14 -14 l14 14 l-14 14z"/>
+      <path d="M469 1332 l14 -14 l14 14 l-14 14z"/><path d="M683 1332 l14 -14 l14 14 l-14 14z"/>
+    </g>
+    <circle cx="590" cy="1030" r="96" fill="#7A1410" stroke="url(#gold)" stroke-width="8"/>
+    <circle cx="590" cy="1030" r="80" fill="none" stroke="#E2C766" stroke-opacity=".5" stroke-width="2.5"/>
+    <text x="590" y="1066" text-anchor="middle" font-family="-apple-system, 'SF Pro Display', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="104" font-weight="700" fill="url(#gold)">₹</text>
+    <rect x="413" y="658" width="344" height="744" rx="50" fill="url(#gloss)"/>
+  </g>
+</g>
   <!-- the app, lit by the scan -->
   <g clip-path="url(#lit)">
     <rect x="413" y="658" width="344" height="744" rx="50" fill="url(#screen)"/>
@@ -324,15 +345,23 @@
     <rect x="455" y="1330" width="260" height="46" rx="23" fill="#FFFFFF" fill-opacity=".12"/>
     <circle cx="510" cy="1353" r="8" fill="#E2C766"/><circle cx="585" cy="1353" r="8" fill="#FFFFFF" fill-opacity=".5"/><circle cx="660" cy="1353" r="8" fill="#FFFFFF" fill-opacity=".5"/>
   </g>
-  <rect x="535" y="676" width="100" height="30" rx="15" fill="#000"/>
-  <!-- glass highlight -->
-  <path d="M430 670 L560 670 L440 1100 L420 1100Z" fill="#fff" fill-opacity=".05"/>
-  <!-- the scan line -->
-  <g class="scan">
-    <rect x="413" y="618" width="344" height="40" fill="url(#scanGlow)"/>
-    <rect x="405" y="655" width="360" height="6" rx="3" fill="#E2C766"/>
-  </g>
+<!-- the scan line -->
+<g class="scan">
+  <rect x="413" y="618" width="344" height="40" fill="url(#scanGlow)"/>
+  <rect x="401" y="655" width="368" height="6" rx="3" fill="#F3DC85"/>
 </g>
+<!-- the phone closes around the screen -->
+<g class="phone">
+  <ellipse cx="585" cy="1440" rx="240" ry="26" fill="url(#shadow)"/>
+  <path fill-rule="evenodd" fill="url(#frame)" d="M461 640 H709 A66 66 0 0 1 775 706 V1354 A66 66 0 0 1 709 1420 H461 A66 66 0 0 1 395 1354 V706 A66 66 0 0 1 461 640 Z M463 658 H707 A50 50 0 0 1 757 708 V1352 A50 50 0 0 1 707 1402 H463 A50 50 0 0 1 413 1352 V708 A50 50 0 0 1 463 658 Z"/>
+  <path fill-rule="evenodd" fill="#0A1222" d="M462 646 H708 A61 61 0 0 1 769 707 V1353 A61 61 0 0 1 708 1414 H462 A61 61 0 0 1 401 1353 V707 A61 61 0 0 1 462 646 Z M463 658 H707 A50 50 0 0 1 757 708 V1352 A50 50 0 0 1 707 1402 H463 A50 50 0 0 1 413 1352 V708 A50 50 0 0 1 463 658 Z"/>
+  <rect x="391" y="790" width="6" height="64" rx="3" fill="#4A5875"/>
+  <rect x="391" y="880" width="6" height="96" rx="3" fill="#4A5875"/>
+  <rect x="773" y="840" width="6" height="120" rx="3" fill="#4A5875"/>
+  <rect x="535" y="676" width="100" height="30" rx="15" fill="#000"/>
+</g>
+<!-- glass highlight once it is a phone -->
+<path class="glass" d="M430 670 L560 670 L440 1100 L420 1100Z" fill="#fff" fill-opacity=".05"/>
 <!-- the book's last gold flecks become the phone's pixels -->
 <rect class="px p1" x="800" y="640" width="34" height="34" rx="4" fill="#E2C766"/>
 <rect class="px p2" x="850" y="700" width="24" height="24" rx="3" fill="#E2C766"/>

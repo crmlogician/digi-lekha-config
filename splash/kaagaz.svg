@@ -1,0 +1,202 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1170 2532">
+<!-- DigiLekha launch splash "kaagaz-v1": the tagline as a transition, Kaagaz se digital tak.
+     A handwritten ledger page lands; a gold scan line sweeps down it and turns it, line by line,
+     into the app's screen; the dog-ear breaks into the logo's pixels; a phone frame closes around it.
+     Shown through <img>: CSS animations only, no scripts, no external files, system fonts.
+     Timeline (ms): 0-750 paper lands + ink · 300 "Kaagaz" · 750-1550 scan · 850 pixels ·
+     1350 phone frame · 1300 "se digital tak" · 1650 name · 1900 tick · 150-2500 bar -->
+<defs>
+  <radialGradient id="glow" cx="50%" cy="50%" r="50%">
+    <stop offset="0" stop-color="#3B5FA3" stop-opacity=".55"/>
+    <stop offset=".55" stop-color="#1E3A6E" stop-opacity=".22"/>
+    <stop offset="1" stop-color="#0B1F3A" stop-opacity="0"/>
+  </radialGradient>
+  <linearGradient id="page" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#FFFDF5"/>
+    <stop offset="1" stop-color="#EFE6D2"/>
+  </linearGradient>
+  <linearGradient id="scanGlow" x1="0" y1="1" x2="0" y2="0">
+    <stop offset="0" stop-color="#E2C766" stop-opacity=".55"/>
+    <stop offset="1" stop-color="#E2C766" stop-opacity="0"/>
+  </linearGradient>
+  <linearGradient id="bar" x1="0" y1="0" x2="1" y2="0">
+    <stop offset="0" stop-color="#C9A227"/>
+    <stop offset="1" stop-color="#F3DC85"/>
+  </linearGradient>
+  <!-- The scan: the screen shows above the line, the paper below it. -->
+  <clipPath id="reveal"><rect class="revealRect" x="300" y="640" width="570" height="800"/></clipPath>
+  <clipPath id="hide"><rect class="hideRect" x="300" y="640" width="570" height="800"/></clipPath>
+</defs>
+
+<style>
+  * { transform-box: fill-box; }
+  .glow     { transform-origin: center; animation: fade 900ms both ease-out, breathe 3200ms 900ms ease-in-out infinite alternate; }
+  .paper    { transform-origin: center; animation: land 750ms both cubic-bezier(.22,1,.36,1); }
+  .ink      { stroke-dasharray: 420; animation: write 420ms both ease-out; }
+  .k1 { animation-delay: 250ms; } .k2 { animation-delay: 330ms; } .k3 { animation-delay: 410ms; } .k4 { animation-delay: 490ms; }
+  .k5 { animation-delay: 570ms; } .k6 { animation-delay: 650ms; } .k7 { animation-delay: 730ms; }
+  .revealRect { transform-origin: 50% 0%; animation: open 800ms 750ms both cubic-bezier(.45,.05,.35,1); }
+  .hideRect   { transform-origin: 50% 100%; animation: shut 800ms 750ms both cubic-bezier(.45,.05,.35,1); }
+  .scan     { animation: sweep 800ms 750ms both cubic-bezier(.45,.05,.35,1); }
+  .fold     { animation: vanish 200ms 820ms both; }
+  .px       { transform-origin: center; animation: fly 650ms both cubic-bezier(.22,1,.36,1), bob 2400ms ease-in-out infinite alternate; }
+  .p1 { animation-delay: 850ms, 1500ms; } .p2 { animation-delay: 920ms, 1570ms; }
+  .p3 { animation-delay: 990ms, 1640ms; } .p4 { animation-delay: 1060ms, 1710ms; } .p5 { animation-delay: 1130ms, 1780ms; }
+  .phone    { transform-origin: center; animation: frame 500ms 1350ms both cubic-bezier(.22,1,.36,1); }
+  .island   { animation: fade 300ms 1550ms both; }
+  .tick     { transform-origin: center; animation: pop 520ms 1900ms both cubic-bezier(.34,1.8,.64,1); }
+  .spark    { transform-origin: center; animation: twinkle 1800ms ease-in-out infinite; }
+  .s1 { animation-delay: 300ms; } .s2 { animation-delay: 1000ms; } .s3 { animation-delay: 1500ms; } .s4 { animation-delay: 700ms; }
+  .title    { animation: up 480ms 1650ms both cubic-bezier(.22,1,.36,1); }
+  .w1       { animation: fade 400ms 300ms both; }
+  .w2       { animation: fade 400ms 1250ms both; }
+  .w3       { animation: fade 400ms 1400ms both; }
+  .w4       { animation: fade 400ms 1550ms both; }
+  .track    { animation: fade 300ms 150ms both; }
+  .fill     { transform-origin: 0% 50%; animation: load 2350ms 150ms both cubic-bezier(.45,.05,.35,1); }
+
+  @keyframes fade    { from { opacity: 0; } to { opacity: 1; } }
+  @keyframes vanish  { from { opacity: 1; } to { opacity: 0; } }
+  @keyframes breathe { from { transform: scale(1); } to { transform: scale(1.08); } }
+  @keyframes land    { 0% { opacity: 0; transform: translateY(-90px) rotate(-10deg) scale(.9); }
+                       65% { opacity: 1; transform: translateY(0) rotate(-3deg) scale(1); }
+                       100% { opacity: 1; transform: none; } }
+  @keyframes write   { from { stroke-dashoffset: 420; } to { stroke-dashoffset: 0; } }
+  @keyframes open    { from { transform: scaleY(0); } to { transform: scaleY(1); } }
+  @keyframes shut    { from { transform: scaleY(1); } to { transform: scaleY(0); } }
+  @keyframes sweep   { 0% { opacity: 0; transform: translateY(0); } 10% { opacity: 1; } 90% { opacity: 1; } 100% { opacity: 0; transform: translateY(780px); } }
+  @keyframes fly     { from { opacity: 0; transform: translate(-80px, 80px) scale(.3); } to { opacity: 1; transform: none; } }
+  @keyframes bob     { from { transform: translateY(0); } to { transform: translateY(-14px); } }
+  @keyframes frame   { from { opacity: 0; transform: scale(1.08); } to { opacity: 1; transform: none; } }
+  @keyframes pop     { from { opacity: 0; transform: scale(.3) rotate(-30deg); } to { opacity: 1; transform: none; } }
+  @keyframes twinkle { 0%, 100% { opacity: .15; transform: scale(.6); } 50% { opacity: 1; transform: scale(1); } }
+  @keyframes up      { from { opacity: 0; transform: translateY(36px); } to { opacity: 1; transform: none; } }
+  @keyframes load    { 0% { transform: scaleX(0); } 60% { transform: scaleX(.72); } 100% { transform: scaleX(1); } }
+
+  @media (prefers-reduced-motion: reduce) {
+    * { animation: none !important; }
+    .paper-layer, .scan { display: none; }
+  }
+</style>
+
+<rect width="1170" height="2532" fill="#0B1F3A"/>
+<circle class="glow" cx="585" cy="1040" r="580" fill="url(#glow)"/>
+
+<!-- sparkles -->
+<g transform="translate(225 720) scale(1)"><path class="spark s1" fill="#FAF7F0" d="M0 -26 C3 -6 6 -3 26 0 C6 3 3 6 0 26 C-3 6 -6 3 -26 0 C-6 -3 -3 -6 0 -26 Z"/></g>
+<g transform="translate(965 1260) scale(.8)"><path class="spark s2" fill="#E2C766" d="M0 -26 C3 -6 6 -3 26 0 C6 3 3 6 0 26 C-3 6 -6 3 -26 0 C-6 -3 -3 -6 0 -26 Z"/></g>
+<g transform="translate(200 1330) scale(.65)"><path class="spark s3" fill="#8FB0EE" d="M0 -26 C3 -6 6 -3 26 0 C6 3 3 6 0 26 C-3 6 -6 3 -26 0 C-6 -3 -3 -6 0 -26 Z"/></g>
+<g transform="translate(420 590) scale(.55)"><path class="spark s4" fill="#E2C766" d="M0 -26 C3 -6 6 -3 26 0 C6 3 3 6 0 26 C-3 6 -6 3 -26 0 C-6 -3 -3 -6 0 -26 Z"/></g>
+
+<!-- phone body (closes around the screen at the end) -->
+<g class="phone">
+  <rect x="311" y="636" width="548" height="808" rx="74" fill="#16294D" stroke="#3B5FA3" stroke-opacity=".6" stroke-width="4"/>
+  <rect x="307" y="760" width="6" height="70" rx="3" fill="#3B5FA3"/>
+  <rect x="857" y="800" width="6" height="110" rx="3" fill="#3B5FA3"/>
+</g>
+
+<!-- KAAGAZ: the paper page, below the scan line -->
+<g class="paper-layer" clip-path="url(#hide)">
+  <g class="paper">
+    <path d="M335 660 H755 L835 740 V1420 H335 Z" fill="url(#page)"/>
+    <g stroke="#8FB0EE" stroke-opacity=".45" stroke-width="2">
+      <line x1="335" y1="800" x2="835" y2="800"/><line x1="335" y1="880" x2="835" y2="880"/>
+      <line x1="335" y1="960" x2="835" y2="960"/><line x1="335" y1="1040" x2="835" y2="1040"/>
+      <line x1="335" y1="1120" x2="835" y2="1120"/><line x1="335" y1="1200" x2="835" y2="1200"/>
+      <line x1="335" y1="1280" x2="835" y2="1280"/>
+    </g>
+    <line x1="400" y1="660" x2="400" y2="1420" stroke="#E0685A" stroke-opacity=".55" stroke-width="3"/>
+    <!-- handwriting: names on the left, amounts on the right -->
+    <g fill="none" stroke="#1E3A6E" stroke-opacity=".8" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+      <path class="ink k1" d="M430 740 c12 -26 22 -26 26 0 s14 22 26 -4 s18 -20 26 2 s16 18 30 -6 s20 -16 34 4"/>
+      <path class="ink k2" d="M425 785 c10 -18 20 18 34 -2 s18 -16 28 4 s16 14 30 -6 M650 785 c8 -16 18 14 26 -2 s16 -14 24 4 M720 770 l-8 30"/>
+      <path class="ink k3" d="M425 865 c10 -22 22 14 32 -4 s16 -14 28 2 s14 18 26 -2 M660 865 c10 -16 18 16 28 -2 s14 -12 22 6"/>
+      <path class="ink k4" d="M425 945 c12 -18 22 16 34 -2 s16 -16 30 4 s18 12 28 -6 s14 -10 22 6 M640 945 c10 -16 20 14 30 -2 s16 -14 26 4"/>
+      <path class="ink k5" d="M425 1025 c10 -20 20 16 30 -4 s16 -12 26 4 M665 1025 c8 -16 18 14 28 -2 s14 -12 22 4"/>
+      <path class="ink k6" d="M425 1105 c12 -18 22 16 32 -2 s18 -16 30 4 s14 14 26 -4 M650 1105 c10 -16 20 14 30 -2 s16 -12 26 4"/>
+    </g>
+    <g fill="none" stroke="#C9A227" stroke-width="5" stroke-linecap="round">
+      <path class="ink k7" d="M610 1245 c20 -6 120 -8 170 -2 M612 1262 c30 -4 110 -6 166 0"/>
+      <path class="ink k7" d="M640 1228 c10 -22 22 16 32 -2 s16 -14 28 4 s14 12 24 -4" stroke="#1E3A6E" stroke-opacity=".85"/>
+    </g>
+    <path class="fold" d="M755 660 V740 H835 Z" fill="#E6DCC4"/>
+  </g>
+</g>
+
+<!-- DIGITAL: the app's screen, above the scan line -->
+<g clip-path="url(#reveal)">
+  <rect x="335" y="660" width="500" height="760" rx="54" fill="#FAF7F0"/>
+  <!-- status bar -->
+  <rect x="380" y="686" width="44" height="12" rx="6" fill="#0B1F3A"/>
+  <rect x="742" y="686" width="20" height="12" rx="3" fill="#0B1F3A" opacity=".6"/>
+  <rect x="768" y="684" width="30" height="16" rx="5" fill="none" stroke="#0B1F3A" stroke-width="3"/>
+  <rect x="772" y="688" width="18" height="8" rx="2" fill="#1FA59B"/>
+  <!-- header -->
+  <rect x="365" y="730" width="150" height="22" rx="11" fill="#0B1F3A"/>
+  <rect x="365" y="762" width="100" height="12" rx="6" fill="#0B1F3A" opacity=".35"/>
+  <circle cx="795" cy="750" r="22" fill="#C9A227"/>
+  <!-- balance card -->
+  <rect x="360" y="800" width="450" height="170" rx="30" fill="#1E3A6E"/>
+  <rect x="390" y="830" width="120" height="12" rx="6" fill="#FAF7F0" opacity=".55"/>
+  <rect x="390" y="858" width="210" height="38" rx="19" fill="#FAF7F0"/>
+  <rect x="390" y="918" width="140" height="26" rx="13" fill="#C9A227"/>
+  <polyline points="640,930 675,905 705,915 740,875 780,860" fill="none" stroke="#1FA59B" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="780" cy="860" r="9" fill="#1FA59B"/>
+  <!-- entries (lent = teal, borrowed = coral) -->
+  <g>
+    <rect x="360" y="995" width="450" height="66" rx="20" fill="#FFFFFF" stroke="#E6DCC4" stroke-width="2"/>
+    <circle cx="397" cy="1028" r="19" fill="#1FA59B"/><rect x="430" y="1015" width="140" height="13" rx="6.5" fill="#0B1F3A" opacity=".8"/>
+    <rect x="430" y="1036" width="90" height="10" rx="5" fill="#0B1F3A" opacity=".3"/><rect x="714" y="1018" width="72" height="22" rx="11" fill="#1FA59B"/>
+  </g>
+  <g>
+    <rect x="360" y="1075" width="450" height="66" rx="20" fill="#FFFFFF" stroke="#E6DCC4" stroke-width="2"/>
+    <circle cx="397" cy="1108" r="19" fill="#E0685A"/><rect x="430" y="1095" width="110" height="13" rx="6.5" fill="#0B1F3A" opacity=".8"/>
+    <rect x="430" y="1116" width="70" height="10" rx="5" fill="#0B1F3A" opacity=".3"/><rect x="726" y="1098" width="60" height="22" rx="11" fill="#E0685A"/>
+  </g>
+  <g>
+    <rect x="360" y="1155" width="450" height="66" rx="20" fill="#FFFFFF" stroke="#E6DCC4" stroke-width="2"/>
+    <circle cx="397" cy="1188" r="19" fill="#3B5FA3"/><rect x="430" y="1175" width="150" height="13" rx="6.5" fill="#0B1F3A" opacity=".8"/>
+    <rect x="430" y="1196" width="100" height="10" rx="5" fill="#0B1F3A" opacity=".3"/><rect x="706" y="1178" width="80" height="22" rx="11" fill="#1FA59B"/>
+  </g>
+  <g>
+    <rect x="360" y="1235" width="450" height="66" rx="20" fill="#FFFFFF" stroke="#E6DCC4" stroke-width="2"/>
+    <circle cx="397" cy="1268" r="19" fill="#C9A227"/><rect x="430" y="1255" width="120" height="13" rx="6.5" fill="#0B1F3A" opacity=".8"/>
+    <rect x="430" y="1276" width="80" height="10" rx="5" fill="#0B1F3A" opacity=".3"/><rect x="720" y="1258" width="66" height="22" rx="11" fill="#E0685A"/>
+  </g>
+  <!-- tab bar -->
+  <rect x="405" y="1330" width="360" height="62" rx="31" fill="#0B1F3A"/>
+  <rect x="417" y="1341" width="110" height="40" rx="20" fill="#C9A227"/>
+  <circle cx="600" cy="1361" r="12" fill="#FAF7F0" opacity=".6"/>
+  <circle cx="690" cy="1361" r="12" fill="#FAF7F0" opacity=".6"/>
+</g>
+
+<!-- dynamic island once it's a phone -->
+<rect class="island" x="530" y="676" width="110" height="30" rx="15" fill="#0B1F3A"/>
+
+<!-- scan line -->
+<g class="scan">
+  <rect x="320" y="600" width="530" height="60" fill="url(#scanGlow)"/>
+  <rect x="312" y="656" width="546" height="8" rx="4" fill="#F3DC85"/>
+</g>
+
+<!-- the dog-ear breaks into the logo's pixels -->
+<rect class="px p1" x="860" y="690" width="36" height="36" fill="#C9A227"/>
+<rect class="px p2" x="912" y="628" width="28" height="28" fill="#C9A227" opacity=".85"/>
+<rect class="px p3" x="872" y="590" width="22" height="22" fill="#C9A227" opacity=".7"/>
+<rect class="px p4" x="950" y="566" width="16" height="16" fill="#C9A227" opacity=".55"/>
+<rect class="px p5" x="918" y="520" width="12" height="12" fill="#C9A227" opacity=".4"/>
+
+<!-- settled -->
+<g class="tick">
+  <circle cx="842" cy="1000" r="44" fill="#1FA59B" stroke="#0B1F3A" stroke-width="8"/>
+  <path d="M821 1001 L836 1016 L864 986" fill="none" stroke="#FFFFFF" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+
+<!-- name + the tagline, word by word with the transition -->
+<text class="title" x="585" y="1660" text-anchor="middle" font-family="-apple-system, 'SF Pro Display', Roboto, 'Noto Sans', 'Helvetica Neue', Arial, sans-serif" font-size="150" font-weight="700" letter-spacing="-2" fill="#FAF7F0">DigiLekha</text>
+<text x="585" y="1750" text-anchor="middle" font-family="-apple-system, 'SF Pro Text', Roboto, 'Noto Sans', 'Helvetica Neue', Arial, sans-serif" font-size="56" font-style="italic" fill="#9FB3D1"><tspan class="w1">Kaagaz</tspan><tspan class="w2"> se </tspan><tspan class="w3" fill="#E2C766" font-weight="600">digital</tspan><tspan class="w4"> tak</tspan></text>
+
+<!-- progress bar -->
+<rect class="track" x="435" y="2180" width="300" height="10" rx="5" fill="#FAF7F0" fill-opacity=".14"/>
+<rect class="fill" x="435" y="2180" width="300" height="10" rx="5" fill="url(#bar)"/>
+</svg>

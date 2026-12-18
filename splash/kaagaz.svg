@@ -1,7 +1,8 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1170 2532">
-<!-- DigiLekha launch splash "kaagaz-v1": the tagline as a transition, Kaagaz se digital tak.
+<!-- DigiLekha launch splash "kaagaz-v2": the tagline as a transition, Kaagaz se digital tak.
      A handwritten ledger page lands; a gold scan line sweeps down it and turns it, line by line,
      into the app's screen; the dog-ear breaks into the logo's pixels; a phone frame closes around it.
+     Behind it: the sign-up screens' drifting glows and rising paper slips / pixels, an orbit ring.
      Shown through <img>: CSS animations only, no scripts, no external files, system fonts.
      Timeline (ms): 0-750 paper lands + ink · 300 "Kaagaz" · 750-1550 scan · 850 pixels ·
      1350 phone frame · 1300 "se digital tak" · 1650 name · 1900 tick · 150-2500 bar -->
@@ -23,6 +24,11 @@
     <stop offset="0" stop-color="#C9A227"/>
     <stop offset="1" stop-color="#F3DC85"/>
   </linearGradient>
+  <radialGradient id="gGold" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#C9A227" stop-opacity=".42"/><stop offset="1" stop-color="#C9A227" stop-opacity="0"/></radialGradient>
+  <radialGradient id="gBlue" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#3B6FD6" stop-opacity=".45"/><stop offset="1" stop-color="#3B6FD6" stop-opacity="0"/></radialGradient>
+  <radialGradient id="gTeal" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#1FA59B" stop-opacity=".26"/><stop offset="1" stop-color="#1FA59B" stop-opacity="0"/></radialGradient>
+  <radialGradient id="goldGlow" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#E2C766" stop-opacity=".3"/><stop offset="1" stop-color="#E2C766" stop-opacity="0"/></radialGradient>
+  <linearGradient id="bg" x1="0" y1="0" x2=".45" y2="1"><stop offset="0" stop-color="#0B1F3A"/><stop offset=".55" stop-color="#13305C"/><stop offset=".9" stop-color="#132C55"/><stop offset="1" stop-color="#0B1F3A"/></linearGradient>
   <!-- The scan: the screen shows above the line, the paper below it. -->
   <clipPath id="reveal"><rect class="revealRect" x="300" y="640" width="570" height="800"/></clipPath>
   <clipPath id="hide"><rect class="hideRect" x="300" y="640" width="570" height="800"/></clipPath>
@@ -30,6 +36,10 @@
 
 <style>
   * { transform-box: fill-box; }
+  .drift    { transform-origin: center; animation: drift 9s ease-in-out infinite alternate; }
+  .d2 { animation-duration: 11s; animation-delay: -4s; } .d3 { animation-duration: 13s; animation-delay: -7s; }
+  .orbit    { transform-origin: center; animation: fade 900ms 200ms both, spin 22s linear infinite; }
+  .float    { animation: rise linear infinite; }
   .glow     { transform-origin: center; animation: fade 900ms both ease-out, breathe 3200ms 900ms ease-in-out infinite alternate; }
   .paper    { transform-origin: center; animation: land 750ms both cubic-bezier(.22,1,.36,1); }
   .ink      { stroke-dasharray: 420; animation: write 420ms both ease-out; }
@@ -55,6 +65,8 @@
   .track    { animation: fade 300ms 150ms both; }
   .fill     { transform-origin: 0% 50%; animation: load 2350ms 150ms both cubic-bezier(.45,.05,.35,1); }
 
+  @keyframes drift   { 0% { transform: translate(0,0) scale(1); } 50% { transform: translate(-90px, 70px) scale(1.15); } 100% { transform: translate(70px, -50px) scale(.95); } }
+  @keyframes rise    { 0% { transform: translateY(0) rotate(0deg); opacity: 0; } 8% { opacity: .9; } 85% { opacity: .6; } 100% { transform: translateY(-2850px) rotate(220deg); opacity: 0; } }
   @keyframes fade    { from { opacity: 0; } to { opacity: 1; } }
   @keyframes vanish  { from { opacity: 1; } to { opacity: 0; } }
   @keyframes breathe { from { transform: scale(1); } to { transform: scale(1.08); } }
@@ -75,12 +87,36 @@
 
   @media (prefers-reduced-motion: reduce) {
     * { animation: none !important; }
-    .paper-layer, .scan { display: none; }
+    .paper-layer, .scan, .float { display: none; }
   }
 </style>
 
-<rect width="1170" height="2532" fill="#0B1F3A"/>
+<rect width="1170" height="2532" fill="url(#bg)"/>
+<!-- drifting glows, as behind the sign-up screens -->
+<circle class="drift" cx="1060" cy="380" r="560" fill="url(#gGold)"/>
+<circle class="drift d2" cx="100" cy="1950" r="560" fill="url(#gBlue)"/>
+<circle class="drift d3" cx="620" cy="1500" r="420" fill="url(#gTeal)"/>
+<!-- paper slips and gold pixels rising -->
+<polygon class="float" style="animation-delay:-2s;animation-duration:7s" points="70,2600 126,2600 148,2622 148,2701 70,2701" fill="#FAF7F0" fill-opacity=".16" stroke="#FAF7F0" stroke-opacity=".28" stroke-width="3" stroke-linejoin="round"/>
+<rect class="float" style="animation-delay:-5s;animation-duration:6s" x="210" y="2600" width="30" height="30" rx="3" fill="#C9A227"/>
+<polygon class="float" style="animation-delay:-1s;animation-duration:8s" points="330,2600 369,2600 384,2615 384,2670 330,2670" fill="#FAF7F0" fill-opacity=".16" stroke="#FAF7F0" stroke-opacity=".28" stroke-width="3" stroke-linejoin="round"/>
+<rect class="float" style="animation-delay:-6.5s;animation-duration:7s" x="480" y="2600" width="24" height="24" rx="3" fill="#C9A227"/>
+<polygon class="float" style="animation-delay:-4s;animation-duration:7.5s" points="640,2600 688,2600 706,2619 706,2686 640,2686" fill="#FAF7F0" fill-opacity=".16" stroke="#FAF7F0" stroke-opacity=".28" stroke-width="3" stroke-linejoin="round"/>
+<rect class="float" style="animation-delay:-2.5s;animation-duration:6s" x="770" y="2600" width="36" height="36" rx="3" fill="#C9A227"/>
+<polygon class="float" style="animation-delay:-5.5s;animation-duration:8.5s" points="900,2600 965,2600 990,2626 990,2717 900,2717" fill="#FAF7F0" fill-opacity=".16" stroke="#FAF7F0" stroke-opacity=".28" stroke-width="3" stroke-linejoin="round"/>
+<rect class="float" style="animation-delay:-1.5s;animation-duration:5.5s" x="1010" y="2600" width="27" height="27" rx="3" fill="#C9A227"/>
+<polygon class="float" style="animation-delay:-3.5s;animation-duration:7s" points="1100,2600 1135,2600 1148,2614 1148,2662 1100,2662" fill="#FAF7F0" fill-opacity=".16" stroke="#FAF7F0" stroke-opacity=".28" stroke-width="3" stroke-linejoin="round"/>
+<rect class="float" style="animation-delay:-0.5s;animation-duration:6s" x="400" y="2600" width="21" height="21" rx="3" fill="#C9A227"/>
+<polygon class="float" style="animation-delay:-6s;animation-duration:7.5s" points="150,2600 179,2600 190,2611 190,2652 150,2652" fill="#FAF7F0" fill-opacity=".16" stroke="#FAF7F0" stroke-opacity=".28" stroke-width="3" stroke-linejoin="round"/>
+<polygon class="float" style="animation-delay:-7s;animation-duration:9s" points="1060,2600 1105,2600 1122,2618 1122,2681 1060,2681" fill="#FAF7F0" fill-opacity=".16" stroke="#FAF7F0" stroke-opacity=".28" stroke-width="3" stroke-linejoin="round"/>
 <circle class="glow" cx="585" cy="1040" r="580" fill="url(#glow)"/>
+<circle cx="760" cy="1260" r="300" fill="url(#goldGlow)" class="glow"/>
+<g class="orbit">
+  <circle cx="585" cy="1040" r="500" fill="none" stroke="#8FB0EE" stroke-opacity=".16" stroke-width="3"/>
+  <circle cx="585" cy="1040" r="500" fill="none" stroke="#E2C766" stroke-opacity=".55" stroke-width="5" stroke-dasharray="70 720" stroke-linecap="round"/>
+  <circle cx="1085" cy="1040" r="10" fill="#E2C766"/>
+  <circle cx="85" cy="1040" r="7" fill="#8FB0EE" opacity=".7"/>
+</g>
 
 <!-- sparkles -->
 <g transform="translate(225 720) scale(1)"><path class="spark s1" fill="#FAF7F0" d="M0 -26 C3 -6 6 -3 26 0 C6 3 3 6 0 26 C-3 6 -6 3 -26 0 C-6 -3 -3 -6 0 -26 Z"/></g>

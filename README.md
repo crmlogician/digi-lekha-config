@@ -53,7 +53,7 @@ Example: Diwali icon for a week, then back to normal:
 
 ## Seasonal background effect
 
-A light effect behind the app's main pages (Home, Ledger, Reports, You): never behind forms, entry pages or the lock screen. The animations are built into the app (`snow`, `confetti`); this file picks which one and when. A new kind of effect needs an app release. Apps older than the feature ignore it.
+A light effect behind the app's main pages (Home, Ledger, Reports, You): never behind forms, entry pages or the lock screen. Built into the app: `snow` and `confetti`. Your own effects come from a picture in this repo (below), with no app release. Apps older than the feature ignore it.
 
 ```json
 "backgroundEffect": {
@@ -76,6 +76,40 @@ A light effect behind the app's main pages (Home, Ledger, Reports, You): never b
   White hardly shows on the light theme: pair it with darker colours.
 - Applies on the **second** launch after a change, like the splash. Off when the phone has Reduce Motion on; Developer tools can force or turn it off.
 
+### Your own effects: a picture from this repo
+
+Besides the built-in `snow` and `confetti`, `effects` defines effects made from a picture in this repo (`effects/*.svg` or `.png`). Add a picture, describe how it moves, then name it in `backgroundEffect` like a built-in one. **No app release needed**: new occasions are a picture and a few lines here.
+
+```json
+"effects": {
+  "diya": {
+    "image": "https://raw.githubusercontent.com/crmlogician/digi-lekha-config/refs/heads/feature/dev/effects/diya.svg",
+    "direction": "up",
+    "size": [18, 30],
+    "count": 14,
+    "spin": false,
+    "sway": 24
+  }
+},
+"backgroundEffect": {
+  "schedule": [{ "value": "diya", "from": "2027-10-27", "to": "2027-11-02", "speed": "slow" }]
+}
+```
+
+| Field | What it does | Allowed (default) |
+| --- | --- | --- |
+| name (the key, e.g. `diya`) | What `backgroundEffect` calls it | `a-z`, `0-9`, `-`, up to 24; not `snow`, `confetti` or `none`; at most 10 effects |
+| `image` | The picture: square, transparent background, drawn to look right at 15–30 px | `https://` PNG, JPEG, WebP or SVG, max 300 KB |
+| `direction` | `down`: falls from the top · `up`: rises from the bottom | `down` |
+| `size` | Smallest and largest size on screen, px | 6–64 (`[14, 26]`) |
+| `count` | How many at once (`amount` light / heavy makes it ½ / 1.8×) | 1–40 (16) |
+| `spin` | Turns as it moves | `true` / `false` (`false`) |
+| `sway` | Most it drifts sideways on the way, px | 0–120 (30) |
+
+- `amount` and `speed` on the schedule entry work as for the built-in effects; `colours` don't apply to pictures.
+- The app downloads the picture after each launch and keeps it on the phone (it works offline). **Editing the picture at the same address is enough**: phones pick it up on their next launches.
+- To try a new effect today: add a schedule entry for today's date, wait ~5 minutes for GitHub, open the app twice. Testers can also pick it in Developer tools → Screen choices → Seasonal effect.
+
 ## Rules the app enforces
 
 | Field | Allowed | If invalid |
@@ -93,6 +127,7 @@ A light effect behind the app's main pages (Home, Ledger, Reports, You): never b
 | `backgroundEffect.active`, `schedule[].value` | `snow`, `confetti`, `none` | Keeps the current one / entry dropped |
 | `backgroundEffect` `colours` | 1–6 hex colours | Bad ones dropped; extra ones ignored |
 | `backgroundEffect` `amount` / `speed` | `light`, `normal`, `heavy` / `slow`, `normal`, `fast` | Normal |
+| `effects.<name>` | See *Your own effects* above | Effect dropped (bad name, no https picture); numbers clamped |
 | `backgroundEffect.schedule[].pages` | keys `home`, `ledger`, `reports`, `profile` → `snow`, `confetti`, `none` | That page dropped |
 | `tabs[].id` | `home`, `ledger`, `profile`, `reports` (no duplicates) | Tab skipped |
 | `tabs[].icon` | `home`, `swap`, `person`, `stats` | Generic icon |

@@ -110,6 +110,28 @@ Besides the built-in `snow` and `confetti`, `effects` defines effects made from 
 - The app downloads the picture after each launch and keeps it on the phone (it works offline). **Editing the picture at the same address is enough**: phones pick it up on their next launches.
 - To try a new effect today: add a schedule entry for today's date, wait ~5 minutes for GitHub, open the app twice. Testers can also pick it in Developer tools → Screen choices → Seasonal effect.
 
+## Splash overlay (e.g. Santa)
+
+A picture flies over the splash: in from the left, once round the logo, out to the right, before the splash fades.
+It uses a picture from `effects` (only `image` is needed, e.g. `effects.santa` → `effects/santa.svg`).
+
+```json
+"splashOverlay": {
+  "active": "none",
+  "schedule": [{ "value": "santa", "from": "2026-12-20", "to": "2026-12-26" }]
+}
+```
+
+| Field | Meaning |
+| --- | --- |
+| `value` / `active` | `"none"` or a key of `effects` |
+| `around` | optional `[x, y]` loop centre in % of the screen (10–90; default `[50, 42]`, the logo) |
+| `radius` | optional loop radius, % of screen width (10–45; default 26) |
+| `size` | optional picture width, % of screen width (15–60; default 34) |
+
+These can go on a schedule entry or at the top level. The picture faces right (the app mirrors it going left).
+The phone needs one launch to download the change and the picture; it shows from the next launch. Off with Reduce Motion.
+
 ## Rules the app enforces
 
 | Field | Allowed | If invalid |

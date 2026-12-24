@@ -140,7 +140,8 @@ normal one has downloaded again). Up to 20 entries; a bad one is left out with a
 `splash/kaagaz-christmas-corner-splash.svg` (garland with baubles, MERRY CHRISTMAS tab, gold brackets round the
 phone, Santa hat on the phone, snow, snowflakes), refined: the garland grows in from left to right (the rope
 draws across, each leaf and bauble pops in as it reaches them, 0.1–1.4 s); the MERRY CHRISTMAS tab then drops in,
-hanging centred just below the garland's gold bauble; the hat and brackets arrive with the phone (~2.3 s), not on the open book; the garland sits
+hanging centred just below the garland's gold bauble; a Christmas tree grows behind the book and phone from the bottom up
+(trunk, four tiers with tinsel and twinkling lights, then a star just under the banner, 1.3–2.75 s); the hat and brackets arrive with the phone (~2.3 s), not on the open book; the garland sits
 below the status bar; more snow. Motion stops with Reduce Motion. `splash.durationMs` is 3200, as for kaagaz-v7.
 
 Made with `python3 tools/refine-christmas-splash.py splash/kaagaz-christmas-corner-splash.svg splash/kaagaz-v9.svg`.

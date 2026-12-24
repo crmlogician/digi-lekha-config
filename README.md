@@ -51,6 +51,24 @@ Example: Diwali icon for a week, then back to normal:
 - **iOS** changes it when the app opens: iOS shows its own short alert (one OK; Apple requires it), then the app shows the old icon → new icon. **Android** changes it when the app goes to the background; no alert, and the app shows old icon → new icon on the next launch.
 - Light / dark follows the phone's appearance at that launch.
 
+## Seasonal background effect
+
+A light effect behind the app's main pages (Home, Ledger, Reports, You): never behind forms, entry pages or the lock screen. The animations are built into the app (`snow`, `confetti`); this file picks which one and when. A new kind of effect needs an app release. Apps older than the feature ignore it.
+
+```json
+"backgroundEffect": {
+  "active": "none",
+  "schedule": [
+    { "value": "snow", "from": "2026-12-20", "to": "2026-12-26" },
+    { "value": "confetti", "from": "2026-12-31", "to": "2027-01-01", "pages": { "profile": "none" } }
+  ]
+}
+```
+
+- A `schedule` entry whose dates include today wins; otherwise `active` (`none` = no effect), on every main page.
+- `pages` (optional): give a page its own effect or `none` there; the other pages get `value`.
+- Applies on the **second** launch after a change, like the splash. Off when the phone has Reduce Motion on; Developer tools can force or turn it off.
+
 ## Rules the app enforces
 
 | Field | Allowed | If invalid |
@@ -65,6 +83,8 @@ Example: Diwali icon for a week, then back to normal:
 | `splash.durationMs` | 500–5000 | Clamped |
 | `nativeSplash.enabled` | `true` / `false`; `false` = hide the native launch screen as soon as the splash (or app) is ready | Treated as `true` |
 | `nativeSplash.durationMs` | 0–3000: minimum time the native launch screen stays up after the app starts (only when `enabled` is `true`); the splash appears after it | Clamped |
+| `backgroundEffect.active`, `schedule[].value` | `snow`, `confetti`, `none` | Keeps the current one / entry dropped |
+| `backgroundEffect.schedule[].pages` | keys `home`, `ledger`, `reports`, `profile` → `snow`, `confetti`, `none` | That page dropped |
 | `tabs[].id` | `home`, `ledger`, `profile`, `reports` (no duplicates) | Tab skipped |
 | `tabs[].icon` | `home`, `swap`, `person`, `stats` | Generic icon |
 | number of tabs | 2–5 valid tabs | Default tabs |

@@ -16,5 +16,12 @@
     { "id": "home", "label": "Home", "icon": "home" },
     { "id": "ledger", "label": "Ledger", "icon": "swap" },
     { "id": "profile", "label": "Profile", "icon": "person" }
-  ]
+  ],
+  "backgroundEffect": {
+    "active": "none",
+    "schedule": [
+      { "value": "snow", "from": "2026-12-20", "to": "2026-12-26" },
+      { "value": "confetti", "from": "2026-12-31", "to": "2027-01-01" }
+    ]
+  }
 }

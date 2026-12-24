@@ -112,7 +112,8 @@ Besides the built-in `snow` and `confetti`, `effects` defines effects made from 
 
 ## Splash overlay (e.g. Santa)
 
-A picture flies over the splash: in from the left, once round the logo, out to the right, before the splash fades.
+A picture flies over the splash: in from the left, once round the logo on an oval (bigger across the front, smaller
+across the back, like an orbit), out to the right. The splash stays up until it has flown out.
 It uses a picture from `effects` (only `image` is needed, e.g. `effects.santa` → `effects/santa.svg`).
 
 ```json
@@ -125,9 +126,11 @@ It uses a picture from `effects` (only `image` is needed, e.g. `effects.santa` �
 | Field | Meaning |
 | --- | --- |
 | `value` / `active` | `"none"` or a key of `effects` |
-| `around` | optional `[x, y]` loop centre in % of the screen (10–90; default `[50, 42]`, the logo) |
-| `radius` | optional loop radius, % of screen width (10–45; default 26) |
-| `size` | optional picture width, % of screen width (15–60; default 34) |
+| `around` | optional `[x, y]` centre of the oval in % of the screen (10–90; default `[50, 40]`, the logo) |
+| `radius` | optional half the oval's width, % of screen width (10–45; default 40) |
+| `oval` | optional oval height / width (0.25–1; 1 = a circle; default 0.45) |
+| `size` | optional picture width, % of screen width (15–60; default 40) |
+| `durationMs` | optional flight time (3000–12000; default 7000); the splash stays up until it has flown out |
 
 These can go on a schedule entry or at the top level. The picture faces right (the app mirrors it going left).
 The phone needs one launch to download the change and the picture; it shows from the next launch. Off with Reduce Motion.

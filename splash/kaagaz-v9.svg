@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1170 2532">
-<!-- DigiLekha launch splash "kaagaz-v9" (Christmas: kaagaz-v7 + splash/kaagaz-christmas-corner-splash.svg's garland, ribbon tab, corner brackets, hat and snow, refined: hat and brackets arrive with the phone at 2.25-3.1 s, garland and tab below the status bar; + Santa's sleigh once round the phone, 0.4-7.4 s, by tools/add-santa-to-splash.py): Kaagaz se digital tak, told by the objects.
+<!-- DigiLekha launch splash "kaagaz-v9" (Christmas: kaagaz-v7 + splash/kaagaz-christmas-corner-splash.svg's garland, ribbon tab, corner brackets, hat and snow, refined: hat and brackets arrive with the phone at 2.25-3.1 s, garland below the status bar, the MERRY CHRISTMAS tab centred under the gold bauble): Kaagaz se digital tak, told by the objects.
      Kaagaz: an open red bahi-khata, its page filling with entries and amounts, ₹ notes and coins beside it.
      se digital tak: the money goes into the book, the book closes and stretches into a screen-sized slab;
      a gold scan line sweeps down it, the app's light screen above the line, the red cover below;
@@ -179,194 +179,6 @@
     * { animation: none !important; }
     .bookOut, .shadow, .intoBook, .intoBook2, .intoBook3, .scan, .slab, .float { display: none; }
   }
-
-  /* Christmas: Santa's flight (generated: a circle round the phone, an even glide with a gentle float;
-     mirrored going left, tilted with the path) */
-  .santa { animation: santa-fly 7000ms 400ms linear both; }
-  @keyframes santa-fly {
-  0.00% { transform: translate(-420.0px, 1125.5px) rotate(35.0deg) scale(1, 1); }
-  0.56% { transform: translate(-404.1px, 1156.9px) rotate(35.0deg) scale(1, 1); }
-  1.11% { transform: translate(-387.8px, 1187.8px) rotate(35.0deg) scale(1, 1); }
-  1.67% { transform: translate(-370.9px, 1218.1px) rotate(35.0deg) scale(1, 1); }
-  2.22% { transform: translate(-353.4px, 1247.4px) rotate(35.0deg) scale(1, 1); }
-  2.78% { transform: translate(-335.2px, 1275.7px) rotate(35.0deg) scale(1, 1); }
-  3.33% { transform: translate(-316.4px, 1302.8px) rotate(35.0deg) scale(1, 1); }
-  3.89% { transform: translate(-296.7px, 1328.4px) rotate(35.0deg) scale(1, 1); }
-  4.44% { transform: translate(-276.3px, 1352.5px) rotate(35.0deg) scale(1, 1); }
-  5.00% { transform: translate(-255.0px, 1374.9px) rotate(35.0deg) scale(1, 1); }
-  5.56% { transform: translate(-232.8px, 1395.3px) rotate(35.0deg) scale(1, 1); }
-  6.11% { transform: translate(-209.5px, 1413.8px) rotate(35.0deg) scale(1, 1); }
-  6.67% { transform: translate(-185.3px, 1430.2px) rotate(35.0deg) scale(1, 1); }
-  7.22% { transform: translate(-160.1px, 1444.4px) rotate(32.2deg) scale(1, 1); }
-  7.78% { transform: translate(-133.9px, 1456.3px) rotate(29.2deg) scale(1, 1); }
-  8.33% { transform: translate(-106.8px, 1466.0px) rotate(25.2deg) scale(1, 1); }
-  8.89% { transform: translate(-78.8px, 1473.4px) rotate(22.2deg) scale(1, 1); }
-  9.44% { transform: translate(-50.1px, 1478.7px) rotate(18.3deg) scale(1, 1); }
-  10.00% { transform: translate(-20.8px, 1482.0px) rotate(14.5deg) scale(1, 1); }
-  10.56% { transform: translate(9.0px, 1483.5px) rotate(11.1deg) scale(1, 1); }
-  11.11% { transform: translate(39.1px, 1483.6px) rotate(7.9deg) scale(1, 1); }
-  11.67% { transform: translate(69.4px, 1482.4px) rotate(5.8deg) scale(1, 1); }
-  12.22% { transform: translate(99.9px, 1480.4px) rotate(3.3deg) scale(1, 1); }
-  12.78% { transform: translate(130.4px, 1477.8px) rotate(1.1deg) scale(1, 1); }
-  13.33% { transform: translate(161.0px, 1475.0px) rotate(-0.2deg) scale(1, 1); }
-  13.89% { transform: translate(191.5px, 1472.2px) rotate(-1.7deg) scale(1, 1); }
-  14.44% { transform: translate(222.0px, 1469.7px) rotate(-2.8deg) scale(1, 1); }
-  15.00% { transform: translate(252.5px, 1467.5px) rotate(-3.5deg) scale(1, 1); }
-  15.56% { transform: translate(283.0px, 1466.0px) rotate(-3.9deg) scale(1, 1); }
-  16.11% { transform: translate(313.5px, 1465.2px) rotate(-4.2deg) scale(1, 1); }
-  16.67% { transform: translate(343.9px, 1465.2px) rotate(-4.3deg) scale(1, 1); }
-  17.22% { transform: translate(374.4px, 1465.9px) rotate(-4.2deg) scale(1, 1); }
-  17.78% { transform: translate(404.9px, 1467.5px) rotate(-3.9deg) scale(1, 1); }
-  18.33% { transform: translate(435.3px, 1469.9px) rotate(-3.6deg) scale(1, 1); }
-  18.89% { transform: translate(465.8px, 1472.9px) rotate(-3.0deg) scale(1, 1); }
-  19.44% { transform: translate(496.4px, 1476.6px) rotate(-2.4deg) scale(1, 1); }
-  20.00% { transform: translate(526.9px, 1480.8px) rotate(-1.6deg) scale(1, 1); }
-  20.56% { transform: translate(557.4px, 1485.5px) rotate(-0.8deg) scale(1, 1); }
-  21.11% { transform: translate(588.0px, 1490.4px) rotate(-0.8deg) scale(1, 1); }
-  21.67% { transform: translate(618.5px, 1493.9px) rotate(-3.7deg) scale(1, 1); }
-  22.22% { transform: translate(648.8px, 1494.8px) rotate(-8.2deg) scale(1, 1); }
-  22.78% { transform: translate(678.9px, 1493.1px) rotate(-12.7deg) scale(1, 1); }
-  23.33% { transform: translate(708.5px, 1488.6px) rotate(-15.8deg) scale(1, 1); }
-  23.89% { transform: translate(737.5px, 1481.3px) rotate(-20.3deg) scale(1, 1); }
-  24.44% { transform: translate(765.7px, 1471.1px) rotate(-24.8deg) scale(1, 1); }
-  25.00% { transform: translate(793.1px, 1458.0px) rotate(-27.8deg) scale(1, 1); }
-  25.56% { transform: translate(819.5px, 1442.2px) rotate(-32.3deg) scale(1, 1); }
-  26.11% { transform: translate(844.8px, 1423.7px) rotate(-35.0deg) scale(1, 1); }
-  26.67% { transform: translate(868.8px, 1402.5px) rotate(-35.0deg) scale(1, 1); }
-  27.22% { transform: translate(891.4px, 1379.0px) rotate(-35.0deg) scale(1, 1); }
-  27.78% { transform: translate(912.6px, 1353.3px) rotate(-35.0deg) scale(1, 1); }
-  28.33% { transform: translate(932.2px, 1325.5px) rotate(-35.0deg) scale(1, 1); }
-  28.89% { transform: translate(950.1px, 1295.9px) rotate(-35.0deg) scale(1, 1); }
-  29.44% { transform: translate(966.2px, 1264.9px) rotate(-35.0deg) scale(1, 1); }
-  30.00% { transform: translate(980.5px, 1232.7px) rotate(-35.0deg) scale(1, 1); }
-  30.56% { transform: translate(993.0px, 1199.5px) rotate(-35.0deg) scale(1, 1); }
-  31.11% { transform: translate(1003.4px, 1165.7px) rotate(-35.0deg) scale(1, 1); }
-  31.67% { transform: translate(1011.8px, 1131.5px) rotate(-35.0deg) scale(1, 1); }
-  32.22% { transform: translate(1018.2px, 1097.3px) rotate(-35.0deg) scale(1, 1); }
-  32.78% { transform: translate(1022.5px, 1063.3px) rotate(-35.0deg) scale(1, 1); }
-  33.33% { transform: translate(1024.7px, 1029.8px) rotate(-35.0deg) scale(1, 1); }
-  33.89% { transform: translate(1024.7px, 997.1px) rotate(35.0deg) scale(-1, 1); }
-  34.44% { transform: translate(1022.7px, 965.2px) rotate(35.0deg) scale(-1, 1); }
-  35.00% { transform: translate(1018.5px, 934.5px) rotate(35.0deg) scale(-1, 1); }
-  35.56% { transform: translate(1012.3px, 905.1px) rotate(35.0deg) scale(-1, 1); }
-  36.11% { transform: translate(1004.0px, 877.1px) rotate(35.0deg) scale(-1, 1); }
-  36.67% { transform: translate(993.6px, 850.6px) rotate(35.0deg) scale(-1, 1); }
-  37.22% { transform: translate(981.3px, 825.6px) rotate(35.0deg) scale(-1, 1); }
-  37.78% { transform: translate(967.1px, 802.4px) rotate(35.0deg) scale(-1, 1); }
-  38.33% { transform: translate(951.0px, 780.7px) rotate(35.0deg) scale(-1, 1); }
-  38.89% { transform: translate(933.2px, 760.7px) rotate(35.0deg) scale(-1, 1); }
-  39.44% { transform: translate(913.7px, 742.3px) rotate(35.0deg) scale(-1, 1); }
-  40.00% { transform: translate(892.7px, 725.5px) rotate(35.0deg) scale(-1, 1); }
-  40.56% { transform: translate(870.1px, 710.2px) rotate(35.0deg) scale(-1, 1); }
-  41.11% { transform: translate(846.2px, 696.3px) rotate(35.0deg) scale(-1, 1); }
-  41.67% { transform: translate(821.0px, 683.9px) rotate(32.3deg) scale(-1, 1); }
-  42.22% { transform: translate(794.7px, 672.7px) rotate(27.7deg) scale(-1, 1); }
-  42.78% { transform: translate(767.3px, 662.9px) rotate(24.7deg) scale(-1, 1); }
-  43.33% { transform: translate(739.1px, 654.2px) rotate(20.2deg) scale(-1, 1); }
-  43.89% { transform: translate(710.2px, 646.7px) rotate(17.2deg) scale(-1, 1); }
-  44.44% { transform: translate(680.6px, 640.5px) rotate(12.8deg) scale(-1, 1); }
-  45.00% { transform: translate(650.6px, 635.3px) rotate(8.2deg) scale(-1, 1); }
-  45.56% { transform: translate(620.2px, 631.3px) rotate(5.2deg) scale(-1, 1); }
-  46.11% { transform: translate(589.7px, 628.6px) rotate(0.8deg) scale(-1, 1); }
-  46.67% { transform: translate(559.2px, 627.1px) rotate(-3.7deg) scale(-1, 1); }
-  47.22% { transform: translate(528.8px, 626.9px) rotate(-6.8deg) scale(-1, 1); }
-  47.78% { transform: translate(498.6px, 628.1px) rotate(-11.2deg) scale(-1, 1); }
-  48.33% { transform: translate(468.9px, 630.8px) rotate(-15.8deg) scale(-1, 1); }
-  48.89% { transform: translate(439.8px, 635.1px) rotate(-18.7deg) scale(-1, 1); }
-  49.44% { transform: translate(411.3px, 641.0px) rotate(-23.2deg) scale(-1, 1); }
-  50.00% { transform: translate(383.7px, 648.8px) rotate(-27.8deg) scale(-1, 1); }
-  50.56% { transform: translate(357.0px, 658.4px) rotate(-30.8deg) scale(-1, 1); }
-  51.11% { transform: translate(331.5px, 670.0px) rotate(-35.0deg) scale(-1, 1); }
-  51.67% { transform: translate(307.1px, 683.7px) rotate(-35.0deg) scale(-1, 1); }
-  52.22% { transform: translate(284.1px, 699.4px) rotate(-35.0deg) scale(-1, 1); }
-  52.78% { transform: translate(262.6px, 717.3px) rotate(-35.0deg) scale(-1, 1); }
-  53.33% { transform: translate(242.6px, 737.4px) rotate(-35.0deg) scale(-1, 1); }
-  53.89% { transform: translate(224.3px, 759.6px) rotate(-35.0deg) scale(-1, 1); }
-  54.44% { transform: translate(207.7px, 783.8px) rotate(-35.0deg) scale(-1, 1); }
-  55.00% { transform: translate(192.9px, 810.1px) rotate(-35.0deg) scale(-1, 1); }
-  55.56% { transform: translate(180.0px, 838.2px) rotate(-35.0deg) scale(-1, 1); }
-  56.11% { transform: translate(169.0px, 868.1px) rotate(-35.0deg) scale(-1, 1); }
-  56.67% { transform: translate(160.1px, 899.5px) rotate(-35.0deg) scale(-1, 1); }
-  57.22% { transform: translate(153.2px, 932.3px) rotate(-35.0deg) scale(-1, 1); }
-  57.78% { transform: translate(148.4px, 966.2px) rotate(-35.0deg) scale(-1, 1); }
-  58.33% { transform: translate(145.7px, 1001.0px) rotate(-35.0deg) scale(-1, 1); }
-  58.89% { transform: translate(145.1px, 1036.3px) rotate(35.0deg) scale(1, 1); }
-  59.44% { transform: translate(146.6px, 1071.9px) rotate(35.0deg) scale(1, 1); }
-  60.00% { transform: translate(150.2px, 1107.5px) rotate(35.0deg) scale(1, 1); }
-  60.56% { transform: translate(156.0px, 1142.8px) rotate(35.0deg) scale(1, 1); }
-  61.11% { transform: translate(163.8px, 1177.5px) rotate(35.0deg) scale(1, 1); }
-  61.67% { transform: translate(173.6px, 1211.2px) rotate(35.0deg) scale(1, 1); }
-  62.22% { transform: translate(185.4px, 1243.7px) rotate(35.0deg) scale(1, 1); }
-  62.78% { transform: translate(199.1px, 1274.7px) rotate(35.0deg) scale(1, 1); }
-  63.33% { transform: translate(214.7px, 1304.0px) rotate(35.0deg) scale(1, 1); }
-  63.89% { transform: translate(232.1px, 1331.3px) rotate(35.0deg) scale(1, 1); }
-  64.44% { transform: translate(251.2px, 1356.6px) rotate(35.0deg) scale(1, 1); }
-  65.00% { transform: translate(271.9px, 1379.5px) rotate(35.0deg) scale(1, 1); }
-  65.56% { transform: translate(294.1px, 1400.0px) rotate(35.0deg) scale(1, 1); }
-  66.11% { transform: translate(317.7px, 1418.0px) rotate(35.0deg) scale(1, 1); }
-  66.67% { transform: translate(342.6px, 1433.5px) rotate(33.7deg) scale(1, 1); }
-  67.22% { transform: translate(368.6px, 1446.4px) rotate(29.3deg) scale(1, 1); }
-  67.78% { transform: translate(395.7px, 1456.7px) rotate(24.8deg) scale(1, 1); }
-  68.33% { transform: translate(423.7px, 1464.5px) rotate(21.7deg) scale(1, 1); }
-  68.89% { transform: translate(452.5px, 1469.9px) rotate(17.2deg) scale(1, 1); }
-  69.44% { transform: translate(481.9px, 1473.0px) rotate(14.3deg) scale(1, 1); }
-  70.00% { transform: translate(511.9px, 1473.8px) rotate(9.8deg) scale(1, 1); }
-  70.56% { transform: translate(542.1px, 1472.6px) rotate(5.2deg) scale(1, 1); }
-  71.11% { transform: translate(572.6px, 1469.4px) rotate(2.3deg) scale(1, 1); }
-  71.67% { transform: translate(603.1px, 1464.5px) rotate(-1.7deg) scale(1, 1); }
-  72.22% { transform: translate(633.6px, 1458.2px) rotate(-5.3deg) scale(1, 1); }
-  72.78% { transform: translate(663.9px, 1450.7px) rotate(-9.0deg) scale(1, 1); }
-  73.33% { transform: translate(693.9px, 1441.9px) rotate(-12.8deg) scale(1, 1); }
-  73.89% { transform: translate(723.5px, 1431.9px) rotate(-16.5deg) scale(1, 1); }
-  74.44% { transform: translate(752.4px, 1420.8px) rotate(-20.3deg) scale(1, 1); }
-  75.00% { transform: translate(780.7px, 1408.8px) rotate(-24.0deg) scale(1, 1); }
-  75.56% { transform: translate(808.1px, 1395.8px) rotate(-27.5deg) scale(1, 1); }
-  76.11% { transform: translate(834.6px, 1382.0px) rotate(-30.9deg) scale(1, 1); }
-  76.67% { transform: translate(860.2px, 1367.6px) rotate(-34.2deg) scale(1, 1); }
-  77.22% { transform: translate(884.9px, 1352.6px) rotate(-35.0deg) scale(1, 1); }
-  77.78% { transform: translate(908.6px, 1337.1px) rotate(-35.0deg) scale(1, 1); }
-  78.33% { transform: translate(931.4px, 1321.2px) rotate(-35.0deg) scale(1, 1); }
-  78.89% { transform: translate(953.4px, 1304.7px) rotate(-35.0deg) scale(1, 1); }
-  79.44% { transform: translate(974.5px, 1287.8px) rotate(-35.0deg) scale(1, 1); }
-  80.00% { transform: translate(995.0px, 1270.4px) rotate(-35.0deg) scale(1, 1); }
-  80.56% { transform: translate(1014.8px, 1252.4px) rotate(-35.0deg) scale(1, 1); }
-  81.11% { transform: translate(1033.9px, 1233.8px) rotate(-35.0deg) scale(1, 1); }
-  81.67% { transform: translate(1052.6px, 1214.4px) rotate(-35.0deg) scale(1, 1); }
-  82.22% { transform: translate(1070.7px, 1194.1px) rotate(-35.0deg) scale(1, 1); }
-  82.78% { transform: translate(1088.5px, 1173.0px) rotate(-35.0deg) scale(1, 1); }
-  83.33% { transform: translate(1105.8px, 1150.9px) rotate(-35.0deg) scale(1, 1); }
-  83.89% { transform: translate(1122.8px, 1127.8px) rotate(-35.0deg) scale(1, 1); }
-  84.44% { transform: translate(1139.5px, 1103.6px) rotate(-35.0deg) scale(1, 1); }
-  85.00% { transform: translate(1156.0px, 1078.3px) rotate(-35.0deg) scale(1, 1); }
-  85.56% { transform: translate(1172.3px, 1052.0px) rotate(-35.0deg) scale(1, 1); }
-  86.11% { transform: translate(1188.3px, 1024.6px) rotate(-35.0deg) scale(1, 1); }
-  86.67% { transform: translate(1204.2px, 996.3px) rotate(-35.0deg) scale(1, 1); }
-  87.22% { transform: translate(1220.0px, 967.1px) rotate(-35.0deg) scale(1, 1); }
-  87.78% { transform: translate(1235.7px, 937.2px) rotate(-35.0deg) scale(1, 1); }
-  88.33% { transform: translate(1251.4px, 906.6px) rotate(-35.0deg) scale(1, 1); }
-  88.89% { transform: translate(1266.9px, 875.5px) rotate(-35.0deg) scale(1, 1); }
-  89.44% { transform: translate(1282.5px, 844.1px) rotate(-35.0deg) scale(1, 1); }
-  90.00% { transform: translate(1298.0px, 812.5px) rotate(-35.0deg) scale(1, 1); }
-  90.56% { transform: translate(1313.5px, 780.9px) rotate(-35.0deg) scale(1, 1); }
-  91.11% { transform: translate(1329.1px, 749.5px) rotate(-35.0deg) scale(1, 1); }
-  91.67% { transform: translate(1344.6px, 718.4px) rotate(-35.0deg) scale(1, 1); }
-  92.22% { transform: translate(1360.3px, 687.9px) rotate(-35.0deg) scale(1, 1); }
-  92.78% { transform: translate(1376.0px, 657.9px) rotate(-35.0deg) scale(1, 1); }
-  93.33% { transform: translate(1391.7px, 628.7px) rotate(-35.0deg) scale(1, 1); }
-  93.89% { transform: translate(1407.6px, 600.4px) rotate(-35.0deg) scale(1, 1); }
-  94.44% { transform: translate(1423.5px, 572.9px) rotate(-35.0deg) scale(1, 1); }
-  95.00% { transform: translate(1439.6px, 546.5px) rotate(-35.0deg) scale(1, 1); }
-  95.56% { transform: translate(1455.7px, 521.0px) rotate(-35.0deg) scale(1, 1); }
-  96.11% { transform: translate(1472.0px, 496.5px) rotate(-35.0deg) scale(1, 1); }
-  96.67% { transform: translate(1488.4px, 473.0px) rotate(-35.0deg) scale(1, 1); }
-  97.22% { transform: translate(1505.0px, 450.4px) rotate(-35.0deg) scale(1, 1); }
-  97.78% { transform: translate(1521.7px, 428.6px) rotate(-35.0deg) scale(1, 1); }
-  98.33% { transform: translate(1538.5px, 407.4px) rotate(-35.0deg) scale(1, 1); }
-  98.89% { transform: translate(1555.5px, 386.8px) rotate(-35.0deg) scale(1, 1); }
-  99.44% { transform: translate(1572.7px, 366.7px) rotate(-35.0deg) scale(1, 1); }
-  100.00% { transform: translate(1590.0px, 346.8px) rotate(-35.0deg) scale(1, 1); }
-  }
-  @media (prefers-reduced-motion: reduce) { .santa { display: none; } }
 </style>
 
 <!-- background, as in kaagaz-v2 and behind the sign-up screens -->
@@ -637,11 +449,11 @@
   .corner-cap { fill:none; stroke:#D7B85B; stroke-width:12; stroke-linecap:round; stroke-linejoin:round; opacity:.9; }
   .garland { fill:none; stroke:#2D8A68; stroke-width:18; stroke-linecap:round; opacity:.9; }
   .bauble { stroke:#F7E9C5; stroke-width:5; }
-  .ribbon-tab { transform-box:fill-box; transform-origin:100% 0; transform:translate(0,110px) scale(.82); animation:tabIn 700ms 500ms both cubic-bezier(.2,.9,.25,1.2); }
+  .ribbon-tab { transform-box:fill-box; transform-origin:50% 0; transform:translate(-380px,42px) scale(.82); animation:tabIn 700ms 500ms both cubic-bezier(.2,.9,.25,1.2); }
   .hat { transform-origin:390px 650px; animation:hatIn 600ms 2500ms both cubic-bezier(.2,.9,.25,1.3); }
   @keyframes xSnow { 0% { opacity:0; transform:translateY(-80px) translateX(0); } 12% {opacity:.65;} 85% {opacity:.55;} 100% {opacity:0; transform:translateY(700px) translateX(65px);} }
   @keyframes xTwinkle { 0%,100% {opacity:.25; transform:scale(.7)} 50% {opacity:1; transform:scale(1.15)} }
-  @keyframes tabIn { from {opacity:0; transform:translate(80px,40px) rotate(12deg) scale(.5)} to {opacity:1; transform:translate(0,110px) scale(.82)} }
+  @keyframes tabIn { from {opacity:0; transform:translate(-380px,0) rotate(-6deg) scale(.6)} to {opacity:1; transform:translate(-380px,42px) scale(.82)} }
   @keyframes hatIn { from {opacity:0; transform:translate(-35px,-45px) rotate(-22deg) scale(.65)} to {opacity:1; transform:none} }
   @media (prefers-reduced-motion: reduce) { .xmas-snow,.xmas-glint,.ribbon-tab,.hat { animation:none !important; opacity:1; } }
 </style>
@@ -667,6 +479,7 @@
 <g class="bauble">
   <circle cx="230" cy="144" r="18" fill="#C8372B"/><circle cx="585" cy="118" r="17" fill="#E2C766"/><circle cx="900" cy="143" r="19" fill="#C8372B"/>
   <path d="M230 126v-22 M585 101V84 M900 124v-22" fill="none" stroke="#E2C766" stroke-width="5"/>
+  <path d="M585 135v22" fill="none" stroke="#E2C766" stroke-width="4"/>
 </g>
 </g>
 <!-- festive corner-cap framing around the phone: fades in with it -->
@@ -675,7 +488,7 @@
   <path d="M270 632 l48 0 M900 632 l-48 0 M270 1458 l48 0 M900 1458 l-48 0" stroke="#C8372B" stroke-width="8" stroke-linecap="round"/>
   <circle class="xmas-glint" cx="286" cy="640" r="8" fill="#FFF0B3"/><circle class="xmas-glint xg2" cx="884" cy="1450" r="8" fill="#FFF0B3"/>
 </g>
-<!-- folded Christmas corner tab (below the garland, a little smaller: clear of the coin) -->
+<!-- folded Christmas tab: centred, hanging just below the garland's gold bauble -->
 <g class="ribbon-tab" pointer-events="none">
   <path d="M835 225 L1010 225 L1095 310 L1095 430 L835 430 Z" fill="#8E1D22" stroke="#E2C766" stroke-width="6"/>
   <path d="M1010 225 L1010 310 L1095 310" fill="#C8372B" stroke="#E2C766" stroke-width="5"/>
@@ -697,76 +510,4 @@
   <path class="xmas-glint xg2" d="M160 1730 v40 M140 1750 h40 M146 1736 l28 28 M174 1736 l-28 28"/>
 </g>
 
-<!-- Christmas: Santa's sleigh glides in from the left, once round the phone, out to the right -->
-<g class="santa"><g transform="scale(0.8077) translate(-260 -146)"><defs>
-  <linearGradient id="santa-sl" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#E0393E"/><stop offset="1" stop-color="#A81E24"/></linearGradient>
-  <linearGradient id="santa-dr" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#A9744A"/><stop offset="1" stop-color="#7A4E2D"/></linearGradient>
-  <radialGradient id="santa-gl"><stop offset="0" stop-color="#FFE9A8"/><stop offset="1" stop-color="#FFE9A8" stop-opacity="0"/></radialGradient>
-</defs>
-
-<g fill="#F5C542">
-  <circle cx="18" cy="214" r="3" opacity=".45"/><circle cx="40" cy="200" r="4" opacity=".6"/>
-  <circle cx="34" cy="226" r="2.5" opacity=".5"/><circle cx="62" cy="214" r="3.5" opacity=".75"/>
-  <circle cx="76" cy="196" r="2.5" opacity=".7"/>
-  <path d="M52 186l3 8 8 3-8 3-3 8-3-8-8-3 8-3z" opacity=".85"/>
-  <path d="M86 222l2 6 6 2-6 2-2 6-2-6-6-2 6-2z" opacity=".9"/>
-</g>
-
-<path d="M214 150 C 260 150, 300 150, 336 160 M214 154 C 290 158, 360 150, 420 146" stroke="#D9B77A" stroke-width="3" fill="none" stroke-linecap="round"/>
-
-<g transform="translate(300 118)">
-  <path d="M8 50 l-14 34 M24 54 l-6 36 M70 54 l14 30 M84 48 l22 22" stroke="#6B4423" stroke-width="7" stroke-linecap="round"/>
-  <ellipse cx="46" cy="44" rx="44" ry="20" fill="url(#santa-dr)"/>
-  <path d="M76 36 C 86 16, 92 8, 100 4 L 112 14 C 104 20, 96 30, 92 44 Z" fill="url(#santa-dr)"/>
-  <ellipse cx="110" cy="10" rx="16" ry="10" fill="#8A5A34"/>
-  <circle cx="124" cy="10" r="4.5" fill="#3A2414"/>
-  <circle cx="108" cy="6" r="2.2" fill="#1B1B1B"/>
-  <path d="M98 0 C 94 -14, 86 -18, 80 -22 M92 -10 l-10 -2 M102 0 C 104 -14, 112 -20, 116 -26 M108 -12 l8 -4" stroke="#C9A76A" stroke-width="3.5" fill="none" stroke-linecap="round"/>
-  <path d="M84 40 C 90 46, 98 46, 102 40" stroke="#E0393E" stroke-width="5" fill="none"/>
-  <circle cx="93" cy="47" r="3.5" fill="#F5C542"/>
-  <path d="M2 40 c -8 -6 -10 -12 -6 -16" stroke="#F3E6D0" stroke-width="5" fill="none" stroke-linecap="round"/>
-</g>
-
-<g transform="translate(372 98)">
-  <path d="M8 50 l-16 30 M24 54 l-2 36 M70 54 l18 28 M84 48 l24 16" stroke="#6B4423" stroke-width="7" stroke-linecap="round"/>
-  <ellipse cx="46" cy="44" rx="42" ry="19" fill="url(#santa-dr)"/>
-  <path d="M76 36 C 86 16, 92 8, 100 4 L 112 14 C 104 20, 96 30, 92 44 Z" fill="url(#santa-dr)"/>
-  <ellipse cx="110" cy="10" rx="16" ry="10" fill="#8A5A34"/>
-  <circle cx="125" cy="10" r="9" fill="url(#santa-gl)"/>
-  <circle cx="125" cy="10" r="5" fill="#FF3B3B"/>
-  <circle cx="108" cy="6" r="2.2" fill="#1B1B1B"/>
-  <path d="M98 0 C 94 -14, 86 -18, 80 -22 M92 -10 l-10 -2 M102 0 C 104 -14, 112 -20, 116 -26 M108 -12 l8 -4" stroke="#C9A76A" stroke-width="3.5" fill="none" stroke-linecap="round"/>
-  <path d="M84 40 C 90 46, 98 46, 102 40" stroke="#E0393E" stroke-width="5" fill="none"/>
-  <circle cx="93" cy="47" r="3.5" fill="#F5C542"/>
-  <path d="M2 40 c -8 -6 -10 -12 -6 -16" stroke="#F3E6D0" stroke-width="5" fill="none" stroke-linecap="round"/>
-</g>
-
-<path d="M104 150 C 92 110, 120 86, 140 96 C 160 90, 170 120, 160 150 Z" fill="#8B5E3C"/>
-<path d="M126 96 C 132 90, 142 90, 146 96" stroke="#5A3A1E" stroke-width="4" fill="none"/>
-<rect x="118" y="92" width="14" height="14" rx="2" fill="#2BB5A6" transform="rotate(-12 125 99)"/>
-<rect x="138" y="88" width="12" height="12" rx="2" fill="#F5C542" transform="rotate(10 144 94)"/>
-
-<g>
-  <path d="M168 150 C 166 118, 176 104, 196 104 C 214 104, 222 120, 220 150 Z" fill="#D32F2F"/>
-  <rect x="166" y="132" width="56" height="9" fill="#2B2B2B"/>
-  <rect x="189" y="131" width="10" height="11" rx="1.5" fill="#F5C542"/>
-  <path d="M206 118 C 214 124, 220 134, 216 146" stroke="#D32F2F" stroke-width="12" fill="none" stroke-linecap="round"/>
-  <circle cx="216" cy="148" r="6" fill="#FFFFFF"/>
-  <circle cx="198" cy="88" r="15" fill="#F6C9A6"/>
-  <path d="M182 90 C 182 112, 196 122, 210 116 C 216 110, 216 98, 214 92 C 206 98, 192 98, 182 90 Z" fill="#FFFFFF"/>
-  <path d="M196 96 c 4 -3 10 -3 14 0" stroke="#FFFFFF" stroke-width="5" stroke-linecap="round" fill="none"/>
-  <circle cx="205" cy="85" r="2" fill="#1B1B1B"/>
-  <circle cx="211" cy="91" r="3" fill="#EFA08A"/>
-  <path d="M182 80 C 186 62, 204 58, 214 72 C 210 66, 196 60, 170 70 Z" fill="#D32F2F"/>
-  <path d="M184 80 C 186 62, 204 58, 214 74" fill="#D32F2F"/>
-  <path d="M181 79 C 192 74, 206 74, 216 80" stroke="#FFFFFF" stroke-width="7" stroke-linecap="round" fill="none"/>
-  <circle cx="168" cy="70" r="6" fill="#FFFFFF"/>
-</g>
-
-<path d="M96 146 L 232 146 C 246 146, 250 162, 244 176 C 236 196, 214 206, 186 206 L 128 206 C 104 206, 92 186, 96 146 Z" fill="url(#santa-sl)"/>
-<path d="M96 146 L 232 146" stroke="#F5C542" stroke-width="6" stroke-linecap="round"/>
-<path d="M120 176 C 140 166, 170 166, 196 176 C 212 182, 226 176, 234 166" stroke="#F5C542" stroke-width="4" fill="none" stroke-linecap="round" opacity=".9"/>
-<path d="M138 206 l-6 22 M206 206 l6 22" stroke="#C9A04A" stroke-width="5" stroke-linecap="round"/>
-<path d="M84 230 L 250 230 C 270 230, 280 220, 276 208 C 274 200, 266 200, 264 206" stroke="#F5C542" stroke-width="6" fill="none" stroke-linecap="round"/>
-<path d="M84 230 C 76 230, 72 224, 76 218" stroke="#F5C542" stroke-width="6" fill="none" stroke-linecap="round"/></g></g>
 </svg>

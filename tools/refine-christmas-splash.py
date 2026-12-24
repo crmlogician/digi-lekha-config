@@ -1,6 +1,5 @@
 # Refines splash/kaagaz-christmas-corner-splash.svg (hat and brackets arrive with the phone, garland and tab below the status bar, more snow):
-# python3 tools/refine-christmas-splash.py splash/kaagaz-christmas-corner-splash.svg /tmp/refined.svg
-# then: python3 tools/add-santa-to-splash.py /tmp/refined.svg effects/santa.svg splash/kaagaz-v9.svg
+# python3 tools/refine-christmas-splash.py splash/kaagaz-christmas-corner-splash.svg splash/kaagaz-v9.svg
 import sys
 src, out = sys.argv[1:3]
 s = open(src).read()
@@ -19,10 +18,14 @@ rep("<!-- festive corner-cap framing around the central logo area -->\n<g pointe
 rep("<!-- evergreen top garland with warm ornaments -->", "<!-- evergreen top garland with warm ornaments (below the status bar) -->\n<g transform=\"translate(0 110)\">")
 rep("<!-- festive corner-cap framing", "</g>\n<!-- festive corner-cap framing")
 # the tab: below the garland and a little smaller (clear of the coin), placed by its own animation
-rep(".ribbon-tab { transform-origin:950px 250px;", ".ribbon-tab { transform-box:fill-box; transform-origin:100% 0; transform:translate(0,110px) scale(.82);")
+rep(".ribbon-tab { transform-origin:950px 250px;", ".ribbon-tab { transform-box:fill-box; transform-origin:50% 0; transform:translate(-380px,42px) scale(.82);")
 rep("@keyframes tabIn { from {opacity:0; transform:translate(80px,-70px) rotate(12deg) scale(.6)} to {opacity:1; transform:none} }",
-    "@keyframes tabIn { from {opacity:0; transform:translate(80px,40px) rotate(12deg) scale(.5)} to {opacity:1; transform:translate(0,110px) scale(.82)} }")
-rep("<!-- folded Christmas corner tab -->", "<!-- folded Christmas corner tab (below the garland, a little smaller: clear of the coin) -->")
+    "@keyframes tabIn { from {opacity:0; transform:translate(-380px,0) rotate(-6deg) scale(.6)} to {opacity:1; transform:translate(-380px,42px) scale(.82)} }")
+rep("<!-- folded Christmas corner tab -->", "<!-- folded Christmas tab: centred, hanging just below the garland's gold bauble -->")
+# a short gold cord from the gold bauble down to the tab (inside the garland group, which is moved down 110)
+rep('''  <path d="M230 126v-22 M585 101V84 M900 124v-22" fill="none" stroke="#E2C766" stroke-width="5"/>''',
+    '''  <path d="M230 126v-22 M585 101V84 M900 124v-22" fill="none" stroke="#E2C766" stroke-width="5"/>
+  <path d="M585 135v22" fill="none" stroke="#E2C766" stroke-width="4"/>''')
 # 4. a little more snow
 rep("""  <circle class="xmas-snow xs2" cx="350" cy="2180" r="5"/><circle class="xmas-snow xs3" cx="1100" cy="2260" r="7"/>
 </g>""", """  <circle class="xmas-snow xs2" cx="350" cy="2180" r="5"/><circle class="xmas-snow xs3" cx="1100" cy="2260" r="7"/>
@@ -33,6 +36,6 @@ rep("""  <circle class="xmas-snow xs2" cx="350" cy="2180" r="5"/><circle class="
 </g>""")
 rep('<!-- DigiLekha launch splash "kaagaz-v7":',
     '<!-- DigiLekha launch splash "kaagaz-v9" (Christmas: kaagaz-v7 + splash/kaagaz-christmas-corner-splash.svg\'s garland, '
-    'ribbon tab, corner brackets, hat and snow, refined: hat and brackets arrive with the phone at 2.25-3.1 s, garland and tab '
-    'below the status bar; + Santa\'s sleigh once round the phone, 0.4-7.4 s, by tools/add-santa-to-splash.py):')
+    'ribbon tab, corner brackets, hat and snow, refined: hat and brackets arrive with the phone at 2.25-3.1 s, garland '
+    'below the status bar, the MERRY CHRISTMAS tab centred under the gold bauble):')
 open(out, 'w').write(s)

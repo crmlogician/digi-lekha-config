@@ -134,6 +134,17 @@ launch still shows the normal one. After `to` it is never shown (the app's built
 normal one has downloaded again). Up to 20 entries; a bad one is left out with a warning. App builds from before
 25 Dec 2026 ignore `schedule` and always show the normal splash.
 
+## New Year splash: kaagaz-newyear (31 Dec – 1 Jan)
+
+`splash/kaagaz-newyear.svg`: kaagaz-v7 with fireworks behind the book and phone (rockets rise with a trail and burst
+into coloured sparks, in waves, some high around the year), a gold **2027** at the top popping in digit by digit
+(0.3–1.3 s), and a greeting below the loading line from 2.5 s ("Happy New Year!" and "नव वर्ष की हार्दिक
+शुभकामनाएँ"). Its schedule entry gives it 4.5 s so the greeting can be read. Motion stops with Reduce Motion.
+
+Made with `python3 tools/new-year-splash.py splash/kaagaz.svg splash/kaagaz-newyear.svg`; the year, the greeting
+and the fireworks (where, how big, colour, timing) are at the top of the script. For another year, change `YEAR`,
+build it again, and give the schedule entry a new `id` (e.g. `kaagaz-newyear-2028`) and new dates.
+
 ## Christmas splash: kaagaz-v9
 
 `splash/kaagaz-v9.svg` (the one in use): kaagaz-v7 with the Christmas layer from

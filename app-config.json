@@ -13,6 +13,13 @@
         "to": "2026-12-26",
         "id": "kaagaz-v9",
         "image": "https://raw.githubusercontent.com/crmlogician/digi-lekha-config/refs/heads/feature/dev/splash/kaagaz-v9.svg"
+      },
+      {
+        "from": "2026-12-31",
+        "to": "2027-01-01",
+        "id": "kaagaz-newyear-2027",
+        "image": "https://raw.githubusercontent.com/crmlogician/digi-lekha-config/refs/heads/feature/dev/splash/kaagaz-newyear.svg",
+        "durationMs": 4500
       }
     ]
   },

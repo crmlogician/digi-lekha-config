@@ -110,6 +110,14 @@ Besides the built-in `snow` and `confetti`, `effects` defines effects made from 
 - The app downloads the picture after each launch and keeps it on the phone (it works offline). **Editing the picture at the same address is enough**: phones pick it up on their next launches.
 - To try a new effect today: add a schedule entry for today's date, wait ~5 minutes for GitHub, open the app twice. Testers can also pick it in Developer tools → Screen choices → Seasonal effect.
 
+## Christmas splash: kaagaz-v8
+
+`splash/kaagaz-v8.svg` is the kaagaz-v7 splash with Santa's sleigh drawn in: it glides in from the left at 0.4 s,
+once round the phone, and out to the right by 7.4 s (hidden with Reduce Motion). `splash.durationMs` is 7800 for it.
+It was made with `python3 tools/add-santa-to-splash.py splash/kaagaz.svg effects/santa.svg splash/kaagaz-v8.svg`
+(the circle, size and timing are at the top of that script). The splash has no dates: after Christmas, set
+`splash` back to `kaagaz-v7` / `splash/kaagaz.svg` / 3200.
+
 ## Splash overlay (e.g. Santa)
 
 A picture flies over the splash: in from the left, once round the logo, out to the right, before the splash fades.
@@ -143,7 +151,7 @@ The phone needs one launch to download the change and the picture; it shows from
 | `splash.id` | Any text; change it to make the app download the image again | Keeps the current splash |
 | `splash.image` | `https://` URL to a PNG, JPEG, WebP or SVG (e.g. a raw URL to `splash/*.svg` in this repo) | Keeps the current splash |
 | `splash.background` | Hex colour, e.g. `#0B1F3A` (shown around the image) | Keeps the current colour |
-| `splash.durationMs` | 500–5000 | Clamped |
+| `splash.durationMs` | 500–10000 (5000 in app builds before 25 Dec 2026) | Clamped |
 | `nativeSplash.enabled` | `true` / `false`; `false` = hide the native launch screen as soon as the splash (or app) is ready | Treated as `true` |
 | `nativeSplash.durationMs` | 0–3000: minimum time the native launch screen stays up after the app starts (only when `enabled` is `true`); the splash appears after it | Clamped |
 | `backgroundEffect.active`, `schedule[].value` | `snow`, `confetti`, `none` | Keeps the current one / entry dropped |

@@ -67,6 +67,13 @@ A light effect behind the app's main pages (Home, Ledger, Reports, You): never b
 
 - A `schedule` entry whose dates include today wins; otherwise `active` (`none` = no effect), on every main page.
 - `pages` (optional): give a page its own effect or `none` there; the other pages get `value`.
+- `colours`, `amount`, `speed` (optional, on an entry or next to `active`): how it looks. Without them, the effect's own colours at normal amount and speed. One effect can cover many occasions this way, e.g. Independence Day:
+
+```json
+{ "value": "confetti", "from": "2027-08-15", "to": "2027-08-15", "colours": ["#FF9933", "#FFFFFF", "#138808"], "amount": "heavy" }
+```
+
+  White hardly shows on the light theme: pair it with darker colours.
 - Applies on the **second** launch after a change, like the splash. Off when the phone has Reduce Motion on; Developer tools can force or turn it off.
 
 ## Rules the app enforces
@@ -84,6 +91,8 @@ A light effect behind the app's main pages (Home, Ledger, Reports, You): never b
 | `nativeSplash.enabled` | `true` / `false`; `false` = hide the native launch screen as soon as the splash (or app) is ready | Treated as `true` |
 | `nativeSplash.durationMs` | 0–3000: minimum time the native launch screen stays up after the app starts (only when `enabled` is `true`); the splash appears after it | Clamped |
 | `backgroundEffect.active`, `schedule[].value` | `snow`, `confetti`, `none` | Keeps the current one / entry dropped |
+| `backgroundEffect` `colours` | 1–6 hex colours | Bad ones dropped; extra ones ignored |
+| `backgroundEffect` `amount` / `speed` | `light`, `normal`, `heavy` / `slow`, `normal`, `fast` | Normal |
 | `backgroundEffect.schedule[].pages` | keys `home`, `ledger`, `reports`, `profile` → `snow`, `confetti`, `none` | That page dropped |
 | `tabs[].id` | `home`, `ledger`, `profile`, `reports` (no duplicates) | Tab skipped |
 | `tabs[].icon` | `home`, `swap`, `person`, `stats` | Generic icon |

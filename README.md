@@ -110,13 +110,25 @@ Besides the built-in `snow` and `confetti`, `effects` defines effects made from 
 - The app downloads the picture after each launch and keeps it on the phone (it works offline). **Editing the picture at the same address is enough**: phones pick it up on their next launches.
 - To try a new effect today: add a schedule entry for today's date, wait ~5 minutes for GitHub, open the app twice. Testers can also pick it in Developer tools → Screen choices → Seasonal effect.
 
-## Christmas splash: kaagaz-v8
+## Christmas splash: kaagaz-v9 (live) and kaagaz-v8
 
-`splash/kaagaz-v8.svg` is the kaagaz-v7 splash with Santa's sleigh drawn in: it glides in from the left at 0.4 s,
-once round the phone, and out to the right by 7.4 s (hidden with Reduce Motion). `splash.durationMs` is 7800 for it.
-It was made with `python3 tools/add-santa-to-splash.py splash/kaagaz.svg effects/santa.svg splash/kaagaz-v8.svg`
-(the circle, size and timing are at the top of that script). The splash has no dates: after Christmas, set
-`splash` back to `kaagaz-v7` / `splash/kaagaz.svg` / 3200.
+`splash/kaagaz-v9.svg` (the one in use): kaagaz-v7 with the Christmas layer from
+`splash/kaagaz-christmas-corner-splash.svg` (garland with baubles, MERRY CHRISTMAS tab, gold brackets round the
+phone, Santa hat on the phone, snow, snowflakes), refined (hat and brackets arrive with the phone at ~2.3 s, not on
+the open book; garland and tab below the status bar; the tab a little smaller, clear of the ₹ coin; more snow), plus
+Santa's sleigh gliding in from the left at 0.4 s, once round the phone, out to the right by 7.4 s. Hidden motion
+with Reduce Motion. `splash.durationMs` is 7800.
+
+Made with:
+```
+python3 tools/refine-christmas-splash.py splash/kaagaz-christmas-corner-splash.svg /tmp/refined.svg
+python3 tools/add-santa-to-splash.py /tmp/refined.svg effects/santa.svg splash/kaagaz-v9.svg
+```
+(the circle, size and timing are at the top of `add-santa-to-splash.py`). `splash/kaagaz-v8.svg` is the plain
+kaagaz-v7 with only Santa added.
+
+The splash has no dates: after Christmas, set `splash` back to `kaagaz-v7` / `splash/kaagaz.svg` / 3200.
+App builds from before 25 Dec 2026 cut a splash at 5 s (Santa would stop part-way round).
 
 ## Splash overlay (e.g. Santa)
 

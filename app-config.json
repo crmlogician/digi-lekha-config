@@ -3,10 +3,18 @@
   "appIcon": { "active": "default", "schedule": [] },
   "splash": {
     "enabled": true,
-    "id": "kaagaz-v9",
-    "image": "https://raw.githubusercontent.com/crmlogician/digi-lekha-config/refs/heads/feature/dev/splash/kaagaz-v9.svg",
+    "id": "kaagaz-v7",
+    "image": "https://raw.githubusercontent.com/crmlogician/digi-lekha-config/refs/heads/feature/dev/splash/kaagaz.svg",
     "background": "#0B1F3A",
-    "durationMs": 3200
+    "durationMs": 3200,
+    "schedule": [
+      {
+        "from": "2026-12-23",
+        "to": "2026-12-26",
+        "id": "kaagaz-v9",
+        "image": "https://raw.githubusercontent.com/crmlogician/digi-lekha-config/refs/heads/feature/dev/splash/kaagaz-v9.svg"
+      }
+    ]
   },
   "nativeSplash": {
     "enabled": false,

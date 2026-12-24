@@ -110,7 +110,31 @@ Besides the built-in `snow` and `confetti`, `effects` defines effects made from 
 - The app downloads the picture after each launch and keeps it on the phone (it works offline). **Editing the picture at the same address is enough**: phones pick it up on their next launches.
 - To try a new effect today: add a schedule entry for today's date, wait ~5 minutes for GitHub, open the app twice. Testers can also pick it in Developer tools → Screen choices → Seasonal effect.
 
-## Christmas splash: kaagaz-v9 (live)
+## Splash dates (`splash.schedule`)
+
+A splash for an occasion, between two dates; outside them the normal `splash` shows:
+
+```json
+"splash": {
+  "enabled": true, "id": "kaagaz-v7", "image": ".../splash/kaagaz.svg", "background": "#0B1F3A", "durationMs": 3200,
+  "schedule": [
+    { "from": "2026-12-20", "to": "2026-12-26", "id": "kaagaz-v9", "image": ".../splash/kaagaz-v9.svg" }
+  ]
+}
+```
+
+| Field | Meaning |
+| --- | --- |
+| `from`, `to` | first and last day, `YYYY-MM-DD` (phone's local date) |
+| `id`, `image` | that splash (a new `id` makes phones download it) |
+| `background`, `durationMs` | optional; missing = the normal splash's |
+
+A phone downloads the day's splash at launch and shows it from the next launch, so on the first day the first
+launch still shows the normal one. After `to` it is never shown (the app's built-in kaagaz splash shows until the
+normal one has downloaded again). Up to 20 entries; a bad one is left out with a warning. App builds from before
+25 Dec 2026 ignore `schedule` and always show the normal splash.
+
+## Christmas splash: kaagaz-v9
 
 `splash/kaagaz-v9.svg` (the one in use): kaagaz-v7 with the Christmas layer from
 `splash/kaagaz-christmas-corner-splash.svg` (garland with baubles, MERRY CHRISTMAS tab, gold brackets round the
@@ -123,7 +147,8 @@ Made with `python3 tools/refine-christmas-splash.py splash/kaagaz-christmas-corn
 (`splash/kaagaz-v8.svg` is kaagaz-v7 with Santa's sleigh flying round the phone, 7.8 s, made by
 `tools/add-santa-to-splash.py`; not in use.)
 
-The splash has no dates: after Christmas, set `splash` back to `kaagaz-v7` / `splash/kaagaz.svg`.
+It runs on dates via `splash.schedule` (20–26 Dec 2026); the rest of the year `kaagaz-v7` shows.
+
 
 ## Splash overlay (e.g. Santa)
 

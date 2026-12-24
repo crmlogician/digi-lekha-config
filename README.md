@@ -114,8 +114,9 @@ Besides the built-in `snow` and `confetti`, `effects` defines effects made from 
 
 `splash/kaagaz-v9.svg` (the one in use): kaagaz-v7 with the Christmas layer from
 `splash/kaagaz-christmas-corner-splash.svg` (garland with baubles, MERRY CHRISTMAS tab, gold brackets round the
-phone, Santa hat on the phone, snow, snowflakes), refined: the MERRY CHRISTMAS tab hangs centred just below the
-garland's gold bauble; the hat and brackets arrive with the phone (~2.3 s), not on the open book; the garland sits
+phone, Santa hat on the phone, snow, snowflakes), refined: the garland grows in from left to right (the rope
+draws across, each leaf and bauble pops in as it reaches them, 0.1–1.4 s); the MERRY CHRISTMAS tab then drops in,
+hanging centred just below the garland's gold bauble; the hat and brackets arrive with the phone (~2.3 s), not on the open book; the garland sits
 below the status bar; more snow. Motion stops with Reduce Motion. `splash.durationMs` is 3200, as for kaagaz-v7.
 
 Made with `python3 tools/refine-christmas-splash.py splash/kaagaz-christmas-corner-splash.svg splash/kaagaz-v9.svg`.

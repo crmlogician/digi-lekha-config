@@ -162,6 +162,37 @@ Made with `python3 tools/refine-christmas-splash.py splash/kaagaz-christmas-corn
 It runs on dates via `splash.schedule` (20–26 Dec 2026); the rest of the year `kaagaz-v7` shows.
 
 
+## Festival notifications
+
+A greeting on the phone at a date and time you choose. For two on one day, add two entries with the same date,
+different times and their own text.
+
+```json
+"festivalNotifications": [
+  { "event": "Diwali 2027", "date": "2027-10-29", "time": "09:00", "title": "🪔 Happy Diwali!", "body": "May your home be full of light today." },
+  { "event": "Diwali 2027", "date": "2027-10-29", "time": "19:00", "title": "✨ शुभ दीपावली", "body": "The diyas are lit. Wishing you joy and prosperity." }
+]
+```
+
+| Field | Meaning | Allowed |
+| --- | --- | --- |
+| `date`, `time` | when it shows, in the **phone's own** local time | `YYYY-MM-DD`, `HH:MM` (24 hours, `09:00` not `9:00`) |
+| `title` | first line; an emoji at the start looks good | 1–60 characters |
+| `body` | the text under it | 1–180 characters |
+| `event` | a note for you; the app doesn't use it | anything |
+
+- **Post it a few days early.** Each phone sets the notification itself when DigiLekha is opened (or comes back after
+  6 hours) with internet; after that it shows on time, even with the app closed and offline. A phone where the app
+  isn't opened between your change and the time doesn't get it.
+- One launch is enough (unlike the splash). Allow ~5 minutes for GitHub's cache.
+- Changing or removing an entry reaches a phone the same way: when the app is next opened. Once shown, it can't be
+  taken back.
+- Only people who allowed notifications get them, and anyone can turn off **Festivals** in Manage notifications.
+- Up to 60 entries; a bad one, or a second one at the same minute, is left out. One whose time has passed is never
+  shown late. Check: Developer tools → config card → *Festival notifications ahead*, and *Send the next festival
+  notification*.
+- App builds from before this feature ignore the list.
+
 ## Splash overlay (e.g. Santa)
 
 A picture flies over the splash: in from the left, once round the logo, out to the right, before the splash fades.
@@ -203,6 +234,7 @@ The phone needs one launch to download the change and the picture; it shows from
 | `backgroundEffect` `amount` / `speed` | `light`, `normal`, `heavy` / `slow`, `normal`, `fast` | Normal |
 | `effects.<name>` | See *Your own effects* above | Effect dropped (bad name, no https picture); numbers clamped |
 | `backgroundEffect.schedule[].pages` | keys `home`, `ledger`, `reports`, `profile` → `snow`, `confetti`, `none` | That page dropped |
+| `festivalNotifications[]` | See *Festival notifications* above | Entry dropped |
 | `tabs[].id` | `home`, `ledger`, `profile`, `reports` (no duplicates) | Tab skipped |
 | `tabs[].icon` | `home`, `swap`, `person`, `stats` | Generic icon |
 | number of tabs | 2–5 valid tabs | Default tabs |

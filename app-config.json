@@ -56,5 +56,49 @@
   "splashOverlay": {
     "active": "none",
     "schedule": []
-  }
+  },
+  "festivalNotifications": [
+    {
+      "event": "New Year 2027",
+      "date": "2026-12-31",
+      "time": "20:00",
+      "title": "✨ Last evening of 2026",
+      "body": "Thank you for keeping your lekha with us this year. Have a lovely night with your people!"
+    },
+    {
+      "event": "New Year 2027",
+      "date": "2027-01-01",
+      "time": "09:00",
+      "title": "🎉 Happy New Year 2027!",
+      "body": "New year, fresh page. नव वर्ष की हार्दिक शुभकामनाएँ from DigiLekha."
+    },
+    {
+      "event": "Republic Day",
+      "date": "2027-01-26",
+      "time": "09:00",
+      "title": "🇮🇳 Happy Republic Day",
+      "body": "गणतंत्र दिवस की शुभकामनाएँ! Wishing you and your family a proud day."
+    },
+    {
+      "event": "Independence Day",
+      "date": "2027-08-15",
+      "time": "09:00",
+      "title": "🇮🇳 Happy Independence Day",
+      "body": "स्वतंत्रता दिवस की शुभकामनाएँ! Wishing you a proud and happy day."
+    },
+    {
+      "event": "Diwali 2027",
+      "date": "2027-10-29",
+      "time": "09:00",
+      "title": "🪔 Happy Diwali!",
+      "body": "May your home be full of light, sweets and laughter today."
+    },
+    {
+      "event": "Diwali 2027",
+      "date": "2027-10-29",
+      "time": "19:00",
+      "title": "✨ शुभ दीपावली",
+      "body": "The diyas are lit. Wishing you and your family health, joy and prosperity."
+    }
+  ]
 }

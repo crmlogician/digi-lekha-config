@@ -72,7 +72,8 @@
       "time": "00:00",
       "title": "🎆 It's 2027!",
       "body": "Happy New Year! Wishing you and your people a year of joy, good health and prosperity.",
-      "image": "https://raw.githubusercontent.com/crmlogician/digi-lekha-config/refs/heads/feature/dev/notifications/new-year-2027.png"
+      "image": "https://raw.githubusercontent.com/crmlogician/digi-lekha-config/refs/heads/feature/dev/notifications/new-year-2027.png",
+      "countdown": { "style": "card", "title": "New Year in" }
     },
     {
       "event": "New Year 2027",

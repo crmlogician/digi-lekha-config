@@ -180,6 +180,7 @@ different times and their own text.
 | `title` | first line; an emoji at the start looks good | 1–60 characters |
 | `body` | the text under it | 1–180 characters |
 | `image` | optional picture at the right (iPhone only), large when the notification is held down | `https://` address of a `.png` or `.jpg`, square, up to 500 KB |
+| `countdown` | optional countdown to it (iPhone only), e.g. `{ "style": "card", "title": "New Year in" }` | `style`: `card` or `notifications`; `title`: 1–30 characters |
 | `event` | a note for you; the app doesn't use it | anything |
 
 - **Post it a few days early.** Each phone sets the notification itself when DigiLekha is opened (or comes back after
@@ -195,6 +196,9 @@ different times and their own text.
 - Pictures are in `notifications/` (`.png` used, `.svg` its source: `rsvg-convert -w 600 -h 600 x.svg -o x.png`).
   A phone downloads one once: for a changed picture use a **new file name**. If it can't be downloaded, the greeting
   shows without it. Android and app builds from before 31 Dec 2026 show the text only.
+- `countdown`, `card`: a card on the lock screen that counts down, then shows the greeting's title with 🎉🥳🎊. It starts
+  when DigiLekha is opened in the **last 8 hours** before the time, and iOS asks to allow it the first time (iOS 16.2
+  and later). `notifications`: ten silent ones, 10 … 1, in the last ten seconds; best with the phone locked.
 - App builds from before this feature ignore the list.
 
 ## App update (`appUpdate`)

@@ -68,6 +68,13 @@
     {
       "event": "New Year 2027",
       "date": "2027-01-01",
+      "time": "00:00",
+      "title": "🎆 It's 2027!",
+      "body": "Happy New Year! Wishing you and your people a year of joy, good health and prosperity."
+    },
+    {
+      "event": "New Year 2027",
+      "date": "2027-01-01",
       "time": "09:00",
       "title": "🎉 Happy New Year 2027!",
       "body": "New year, fresh page. नव वर्ष की हार्दिक शुभकामनाएँ from DigiLekha."

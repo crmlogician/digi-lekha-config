@@ -179,6 +179,7 @@ different times and their own text.
 | `date`, `time` | when it shows, in the **phone's own** local time | `YYYY-MM-DD`, `HH:MM` (24 hours, `09:00` not `9:00`) |
 | `title` | first line; an emoji at the start looks good | 1–60 characters |
 | `body` | the text under it | 1–180 characters |
+| `image` | optional picture at the right (iPhone only), large when the notification is held down | `https://` address of a `.png` or `.jpg`, square, up to 500 KB |
 | `event` | a note for you; the app doesn't use it | anything |
 
 - **Post it a few days early.** Each phone sets the notification itself when DigiLekha is opened (or comes back after
@@ -191,6 +192,9 @@ different times and their own text.
 - Up to 60 entries; a bad one, or a second one at the same minute, is left out. One whose time has passed is never
   shown late. Check: Developer tools → config card → *Festival notifications ahead*, and *Send the next festival
   notification*.
+- Pictures are in `notifications/` (`.png` used, `.svg` its source: `rsvg-convert -w 600 -h 600 x.svg -o x.png`).
+  A phone downloads one once: for a changed picture use a **new file name**. If it can't be downloaded, the greeting
+  shows without it. Android and app builds from before 31 Dec 2026 show the text only.
 - App builds from before this feature ignore the list.
 
 ## App update (`appUpdate`)

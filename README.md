@@ -193,6 +193,44 @@ different times and their own text.
   notification*.
 - App builds from before this feature ignore the list.
 
+## App update (`appUpdate`)
+
+Asks people with an older app to update, as the app opens (after the splash). They can choose **Later** until the end
+date; after it the app can't be used without updating. Without `appUpdate` nothing is asked.
+
+```json
+"appUpdate": {
+  "ios": {
+    "version": "1.1",
+    "url": "https://apps.apple.com/app/id0000000000",
+    "updateBy": "2027-01-15",
+    "message": "Refunds can be edited, and trips can be pinned to Home."
+  },
+  "android": {
+    "version": "1.1",
+    "url": "https://play.google.com/store/apps/details?id=com.crmlogician.digilekha",
+    "updateBy": "2027-01-15"
+  }
+}
+```
+
+| Field | Meaning | If missing or wrong |
+| --- | --- | --- |
+| `ios`, `android` | each platform on its own; leave one out to not ask there | not asked there |
+| `version` | the new version, in quotes, as in the store: apps with an older one are asked | not asked |
+| `url` | the store page the button opens: `https://`, or `itms-apps://`, `market://`, `altstore://` | not asked |
+| `updateBy` | **end date**, `YYYY-MM-DD`: the last day the older app works (the phone's date). Required from the next day | never required |
+| `message` | what's new, 1–200 characters | "A new version of DigiLekha is ready." |
+| `build` | optional whole number: also ask apps of the same `version` with a lower build number | a wrong one: not asked |
+
+- **Only add it once that version can be downloaded by everyone.** After `updateBy`, people who can't get it are locked
+  out of the app. To let them in again, move `updateBy` later or take the entry out: their app picks it up the next
+  time it opens with internet.
+- The card shows from the second launch after a change (or when the app comes back); a required one as soon as it is
+  downloaded. Later closes it for that day.
+- Only app builds with this feature (from 31 Dec 2026) can be asked; older ones ignore it.
+- Check: Developer tools → config card → *App update*, *Preview update* and *Preview required*.
+
 ## Splash overlay (e.g. Santa)
 
 A picture flies over the splash: in from the left, once round the logo, out to the right, before the splash fades.
@@ -235,6 +273,7 @@ The phone needs one launch to download the change and the picture; it shows from
 | `effects.<name>` | See *Your own effects* above | Effect dropped (bad name, no https picture); numbers clamped |
 | `backgroundEffect.schedule[].pages` | keys `home`, `ledger`, `reports`, `profile` → `snow`, `confetti`, `none` | That page dropped |
 | `festivalNotifications[]` | See *Festival notifications* above | Entry dropped |
+| `appUpdate.ios` / `.android` | See *App update* above | Not asked, or never required |
 | `tabs[].id` | `home`, `ledger`, `profile`, `reports` (no duplicates) | Tab skipped |
 | `tabs[].icon` | `home`, `swap`, `person`, `stats` | Generic icon |
 | number of tabs | 2–5 valid tabs | Default tabs |

@@ -84,13 +84,29 @@
       "image": "https://raw.githubusercontent.com/crmlogician/digi-lekha-config/refs/heads/feature/dev/notifications/new-year-2027.png"
     },
     {
-      "event": "Countdown test",
+      "event": "New Year 2027, first night",
       "date": "2027-01-01",
-      "time": "16:00",
-      "title": "🎉 Countdown test done",
-      "body": "This was a test of the countdown card. Nothing to do.",
+      "time": "23:35",
+      "title": "🌙 First day of 2027, nearly done",
+      "body": "Hope it was a good one. Anything from today still to note in your lekha?",
+      "image": "https://raw.githubusercontent.com/crmlogician/digi-lekha-config/refs/heads/feature/dev/notifications/new-year-2027.png"
+    },
+    {
+      "event": "New Year 2027, first night",
+      "date": "2027-01-01",
+      "time": "23:45",
+      "title": "✨ 15 minutes to day two",
+      "body": "One day of 2027 down, 364 to go. Wishing you a restful night.",
+      "image": "https://raw.githubusercontent.com/crmlogician/digi-lekha-config/refs/heads/feature/dev/notifications/new-year-2027.png"
+    },
+    {
+      "event": "New Year 2027, first night",
+      "date": "2027-01-02",
+      "time": "00:00",
+      "title": "🎉 Day 2 of 2027 is here!",
+      "body": "A fresh day and a fresh page. Good night from DigiLekha.",
       "image": "https://raw.githubusercontent.com/crmlogician/digi-lekha-config/refs/heads/feature/dev/notifications/new-year-2027.png",
-      "countdown": { "style": "card", "title": "Test ends in" }
+      "countdown": { "style": "card", "title": "Day 2 of 2027 in" }
     },
     {
       "event": "Republic Day",

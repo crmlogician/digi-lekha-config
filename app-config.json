@@ -84,6 +84,15 @@
       "image": "https://raw.githubusercontent.com/crmlogician/digi-lekha-config/refs/heads/feature/dev/notifications/new-year-2027.png"
     },
     {
+      "event": "Countdown test",
+      "date": "2027-01-01",
+      "time": "16:00",
+      "title": "🎉 Countdown test done",
+      "body": "This was a test of the countdown card. Nothing to do.",
+      "image": "https://raw.githubusercontent.com/crmlogician/digi-lekha-config/refs/heads/feature/dev/notifications/new-year-2027.png",
+      "countdown": { "style": "card", "title": "Test ends in" }
+    },
+    {
       "event": "Republic Day",
       "date": "2027-01-26",
       "time": "09:00",
